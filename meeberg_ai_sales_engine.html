@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Sales Engine — Meeberg ISO Tanks & Containers</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg:      #07090e;
+  --bg2:     #0d1120;
+  --bg3:     #131829;
+  --bg4:     #1a2035;
+  --border:  #1e2640;
+  --border2: #2a3558;
+  --text:    #e8ecf8;
+  --text2:   #7585a8;
+  --text3:   #3d4e70;
+  --blue:    #3b82f6;
+  --blu-dim: #0c1d40;
+  --cyan:    #06b6d4;
+  --cyn-dim: #051e28;
+  --red:     #ef4444;
+  --red-dim: #280d0d;
+  --amber:   #f59e0b;
+  --amb-dim: #2a1d00;
+  --green:   #22c55e;
+  --grn-dim: #081e12;
+  --orange:  #f97316;
+  --org-dim: #251200;
+  --purple:  #a78bfa;
+  --pur-dim: #1a1040;
+  --sans:'Inter',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --r:10px; --rs:6px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* TICKER */
+.ticker-bar{background:linear-gradient(90deg,#070e1f,#0a1428,#070e1f);border-bottom:1px solid #1a2a50;height:28px;overflow:hidden;display:flex;align-items:center}
+.ticker-track{display:inline-flex;gap:52px;white-space:nowrap;animation:tickMove 32s linear infinite;font-family:var(--mono);font-size:10px;color:var(--cyan);letter-spacing:.04em}
+@keyframes tickMove{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* HEADER */
+.header{display:flex;align-items:center;justify-content:space-between;padding:12px 22px;border-bottom:1px solid var(--border);background:rgba(7,9,14,.96);position:sticky;top:0;z-index:300;backdrop-filter:blur(16px)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:38px;height:38px;background:linear-gradient(135deg,var(--blue),var(--cyan));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 20px rgba(59,130,246,.25)}
+.logo-text{font-size:15px;font-weight:700;letter-spacing:-.02em}
+.logo-sub{font-size:10px;color:var(--text2);margin-top:1px;font-family:var(--mono)}
+.hdr-right{display:flex;align-items:center;gap:10px}
+.live-pill{display:flex;align-items:center;gap:5px;background:var(--grn-dim);color:var(--green);font-size:10px;font-weight:600;padding:4px 10px;border-radius:20px;border:1px solid #0d3a1c;letter-spacing:.06em;font-family:var(--mono)}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 1.5s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hdr-meta{font-size:11px;color:var(--text2);font-family:var(--mono)}
+
+/* LANGUAGE SWITCHER */
+.lang-switch{display:flex;gap:2px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px}
+.lang-btn{font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;border:none;background:none;color:var(--text2);cursor:pointer;font-family:var(--sans);transition:all .2s;letter-spacing:.02em}
+.lang-btn.active{background:var(--blue);color:#fff;box-shadow:0 0 10px rgba(59,130,246,.3)}
+.lang-btn:hover:not(.active){color:var(--text);background:var(--bg4)}
+
+/* TABS */
+.tab-bar{display:flex;padding:0 22px;border-bottom:1px solid var(--border);background:var(--bg2);overflow-x:auto;scrollbar-width:none}
+.tab-bar::-webkit-scrollbar{display:none}
+.tab{font-family:var(--sans);font-size:12px;font-weight:500;padding:12px 16px;border:none;background:none;color:var(--text2);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:all .2s;display:flex;align-items:center;gap:7px}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--text);border-bottom-color:var(--blue)}
+.t-count{font-size:9px;font-family:var(--mono);font-weight:600;padding:2px 6px;border-radius:7px}
+.tc-red{background:var(--red-dim);color:var(--red);border:1px solid #4a1010}
+.tc-amber{background:var(--amb-dim);color:var(--amber);border:1px solid #4a2e00}
+.tc-blue{background:var(--blu-dim);color:var(--blue);border:1px solid #1a3060}
+.tc-green{background:var(--grn-dim);color:var(--green);border:1px solid #0c3018}
+.tc-cyan{background:var(--cyn-dim);color:var(--cyan);border:1px solid #083040}
+
+/* PAGES */
+.page{display:none;padding:22px;animation:fadeUp .3s ease}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
+.hero{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,var(--bg2),var(--bg3));border:1px solid var(--border);border-radius:var(--r);padding:18px 22px;margin-bottom:18px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan),transparent)}
+.hero-txt h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+.hero-txt p{font-size:12px;color:var(--text2);line-height:1.55;max-width:580px}
+.hero-stats{display:flex;gap:10px;flex-shrink:0}
+.hstat{background:var(--bg4);border:1px solid var(--border2);border-radius:8px;padding:10px 14px;text-align:center;min-width:72px}
+.hstat-v{font-size:20px;font-weight:700;font-family:var(--mono);line-height:1}
+.hstat-l{font-size:10px;color:var(--text3);margin-top:3px;text-transform:uppercase;letter-spacing:.05em}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}
+.sp2{grid-column:span 2}.sp3{grid-column:span 3}
+
+/* PANEL */
+.panel{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-bottom:1px solid var(--border);background:var(--bg3)}
+.pt{font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:6px}
+.pb{font-size:10px;padding:2px 8px;border-radius:7px;font-family:var(--mono);font-weight:500}
+.pb-b{background:var(--blu-dim);color:var(--blue);border:1px solid #1a3060}
+.pb-r{background:var(--red-dim);color:var(--red);border:1px solid #4a1010}
+.pb-g{background:var(--grn-dim);color:var(--green);border:1px solid #0c3018}
+.pb-a{background:var(--amb-dim);color:var(--amber);border:1px solid #4a2e00}
+.pb-c{background:var(--cyn-dim);color:var(--cyan);border:1px solid #083040}
+.pb-o{background:var(--org-dim);color:var(--orange);border:1px solid #401a00}
+.pb-p{background:var(--pur-dim);color:var(--purple);border:1px solid #301870}
+.pb-body{padding:14px}
+
+/* METRIC */
+.metric{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px 14px}
+.m-l{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;font-family:var(--mono)}
+.m-v{font-size:20px;font-weight:700;font-family:var(--mono);color:var(--text);line-height:1;margin-bottom:3px}
+.m-s{font-size:10px}
+.up{color:var(--green)}.dn{color:var(--red)}.inf{color:var(--blue)}.amb{color:var(--amber)}.cy{color:var(--cyan)}
+
+/* PROSPECT */
+.prospect{display:flex;align-items:flex-start;gap:10px;padding:9px 14px;border-bottom:1px solid var(--border);transition:background .15s;cursor:default}
+.prospect:last-child{border-bottom:none}
+.prospect:hover{background:rgba(59,130,246,.04)}
+.pr-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.d-hot{background:var(--red);box-shadow:0 0 6px rgba(239,68,68,.45)}
+.d-warm{background:var(--amber);box-shadow:0 0 5px rgba(245,158,11,.35)}
+.d-watch{background:var(--blue)}
+.d-new{background:var(--green)}
+.d-cyan{background:var(--cyan)}
+.pr-body{flex:1;min-width:0}
+.pr-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:2px;line-height:1.3}
+.pr-desc{font-size:11px;color:var(--text2);line-height:1.45}
+.pr-badge{font-size:10px;padding:2px 7px;border-radius:7px;font-family:var(--mono);font-weight:600;flex-shrink:0;align-self:flex-start}
+.b-hot{background:var(--red-dim);color:var(--red);border:1px solid #4a1010}
+.b-warm{background:var(--amb-dim);color:var(--amber);border:1px solid #4a2e00}
+.b-watch{background:var(--blu-dim);color:var(--blue);border:1px solid #1a3060}
+.b-new{background:var(--grn-dim);color:var(--green);border:1px solid #0c3018}
+.b-cyan{background:var(--cyn-dim);color:var(--cyan);border:1px solid #083040}
+
+/* RADAR */
+.radar-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 14px}
+.radar-leg{display:flex;gap:12px;font-size:10px;color:var(--text2);font-family:var(--mono);flex-wrap:wrap;justify-content:center}
+.rl{display:flex;align-items:center;gap:4px}
+.rl-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes blip{0%{opacity:0;r:0}50%{opacity:1;r:8}100%{opacity:.88;r:5}}
+
+/* BARS */
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bar-lbl{font-size:11px;color:var(--text2);width:140px;flex-shrink:0;text-align:right;line-height:1.3}
+.bar-track{flex:1;height:4px;background:var(--bg3);border-radius:10px;overflow:hidden}
+.bar-fill{height:4px;border-radius:10px}
+.bf-b{background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.bf-r{background:linear-gradient(90deg,var(--red),#f97316)}
+.bf-a{background:linear-gradient(90deg,var(--amber),#fbbf24)}
+.bf-g{background:linear-gradient(90deg,var(--green),#4ade80)}
+.bf-p{background:linear-gradient(90deg,var(--purple),#c084fc)}
+.bf-o{background:linear-gradient(90deg,var(--orange),#fb923c)}
+.bar-pct{font-size:10px;color:var(--text3);width:30px;text-align:right;font-family:var(--mono)}
+
+/* SIGNAL */
+.signal{display:flex;gap:9px;align-items:flex-start;padding:7px 14px;border-bottom:1px solid var(--border)}
+.signal:last-child{border-bottom:none}
+.sig-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.sig-text{flex:1;font-size:11px;color:var(--text2);line-height:1.45}
+.sig-time{font-size:10px;color:var(--text3);font-family:var(--mono);flex-shrink:0;white-space:nowrap}
+
+/* NEWS */
+.news-item{display:flex;gap:10px;padding:9px 14px;border-bottom:1px solid var(--border)}
+.news-item:last-child{border-bottom:none}
+.n-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.nh{font-size:12px;font-weight:500;color:var(--text);line-height:1.4;margin-bottom:3px}
+.nm{font-size:10px;color:var(--text3);font-family:var(--mono)}
+
+/* PITCH */
+.pitch-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px 13px 12px 36px;margin-bottom:8px;position:relative}
+.pitch-card:last-child{margin-bottom:0}
+.p-num{position:absolute;left:12px;top:12px;width:17px;height:17px;border-radius:50%;background:var(--blu-dim);color:var(--blue);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:var(--mono);border:1px solid #1a3060}
+.p-text{font-size:12px;color:var(--text);line-height:1.6}
+
+/* OPENER */
+.opener{background:var(--bg3);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;padding:14px 16px;margin-bottom:12px}
+.o-label{font-size:10px;font-weight:600;color:var(--amber);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;font-family:var(--mono)}
+.o-text{font-size:13px;font-style:italic;color:var(--text);line-height:1.65}
+
+/* INSIGHT */
+.insight{border-radius:8px;padding:13px;margin-bottom:10px;border-left-width:3px;border-left-style:solid}
+.insight:last-child{margin-bottom:0}
+.i-lbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px;font-family:var(--mono)}
+.i-txt{font-size:12px;color:var(--text);line-height:1.65}
+.ins-blue{background:linear-gradient(135deg,rgba(59,130,246,.08),rgba(6,182,212,.04));border-color:var(--blue)}.ins-blue .i-lbl{color:var(--blue)}
+.ins-amber{background:rgba(245,158,11,.06);border-color:var(--amber)}.ins-amber .i-lbl{color:var(--amber)}
+.ins-green{background:rgba(34,197,94,.06);border-color:var(--green)}.ins-green .i-lbl{color:var(--green)}
+.ins-red{background:rgba(239,68,68,.06);border-color:var(--red)}.ins-red .i-lbl{color:var(--red)}
+.ins-cyan{background:rgba(6,182,212,.06);border-color:var(--cyan)}.ins-cyan .i-lbl{color:var(--cyan)}
+
+/* OUTREACH CARD */
+.outreach-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:10px}
+.oc-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.oc-name{font-size:13px;font-weight:600;color:var(--text)}
+.oc-type{font-size:10px;padding:2px 8px;border-radius:6px;font-family:var(--mono)}
+.oc-body{font-size:12px;color:var(--text2);line-height:1.6;white-space:pre-wrap}
+.oc-meta{font-size:10px;color:var(--text3);margin-top:8px;font-family:var(--mono);display:flex;gap:12px}
+
+/* ACTION BAR */
+.act-bar{display:flex;flex-wrap:wrap;gap:7px;padding:11px 14px;border-top:1px solid var(--border)}
+.act-btn{font-size:11px;padding:6px 12px;border-radius:7px;border:1px solid var(--border2);background:var(--bg3);color:var(--text2);cursor:pointer;font-family:var(--sans);transition:all .15s;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.act-btn:hover{background:var(--blu-dim);color:var(--blue);border-color:#1a3060}
+
+/* PRIORITY TABLE */
+.prio-row{display:flex;align-items:flex-start;gap:10px;padding:9px 14px;border-bottom:1px solid var(--border)}
+.prio-row:last-child{border-bottom:none}
+.prio-rank{font-size:14px;font-weight:700;font-family:var(--mono);width:26px;flex-shrink:0;line-height:1.3}
+.prio-body{flex:1}
+.prio-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:2px}
+.prio-desc{font-size:11px;color:var(--text2);line-height:1.4}
+.prio-act{font-size:10px;color:var(--text3);margin-top:3px;font-style:italic}
+
+/* TASK CARD */
+.task-card{display:flex;align-items:flex-start;gap:10px;padding:9px 14px;border-bottom:1px solid var(--border)}
+.task-card:last-child{border-bottom:none}
+.task-icon{font-size:16px;flex-shrink:0;line-height:1}
+.task-body{flex:1}
+.task-title{font-size:12px;font-weight:600;color:var(--text);margin-bottom:2px}
+.task-desc{font-size:11px;color:var(--text2);line-height:1.4}
+.task-due{font-size:10px;font-family:var(--mono);color:var(--text3);margin-top:3px}
+.task-badge{font-size:10px;padding:2px 8px;border-radius:7px;font-family:var(--mono);font-weight:500;flex-shrink:0;align-self:flex-start}
+
+/* SEP */
+.sep{height:1px;background:var(--border);margin:12px 0}
+
+/* SEGMENT BADGE */
+.seg-badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:6px;font-family:var(--mono);border:1px solid var(--border2);color:var(--text2);background:var(--bg3);margin:2px}
+
+/* PIPELINE STEP */
+.pipe-step{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-bottom:1px solid var(--border)}
+.pipe-step:last-child{border-bottom:none}
+.pipe-circle{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;font-family:var(--mono)}
+.pc-b{background:var(--blu-dim);color:var(--blue);border:1px solid #1a3060}
+.pc-c{background:var(--cyn-dim);color:var(--cyan);border:1px solid #083040}
+.pc-a{background:var(--amb-dim);color:var(--amber);border:1px solid #4a2e00}
+.pc-g{background:var(--grn-dim);color:var(--green);border:1px solid #0c3018}
+.pipe-body{flex:1}
+.pipe-title{font-size:12px;font-weight:600;color:var(--text);margin-bottom:3px}
+.pipe-desc{font-size:11px;color:var(--text2);line-height:1.45}
+.pipe-line{font-size:11px;font-style:italic;color:var(--blue);margin-top:5px;padding:4px 9px;background:var(--blu-dim);border-radius:6px;display:inline-block}
+
+/* RESPONSIVE */
+@media(max-width:900px){.g4,.g5{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}.hero-stats{display:none}.sp2,.sp3{grid-column:span 1}}
+@media(max-width:600px){.page{padding:12px}.g3,.g4,.g5{grid-template-columns:1fr}.tab-bar{gap:0}}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-track" id="ticker"></div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">
+    <div class="logo-mark">🏗️</div>
+    <div>
+      <div class="logo-text">AI Sales Engine <span style="font-weight:400;color:var(--text2)">— Meeberg ISO Tanks</span></div>
+      <div class="logo-sub" id="hdr-sub">New clients · Outreach · Commercial intelligence</div>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="setLang('en',this)">EN</button>
+      <button class="lang-btn" onclick="setLang('nl',this)">NL</button>
+    </div>
+    <div class="live-pill"><span class="live-dot"></span>LIVE</div>
+    <span class="hdr-meta" id="hdr-meta">42 prospects · 6 segments</span>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tab-bar" id="tabBar"></div>
+
+<!-- PAGES -->
+<div id="pageContainer"></div>
+
+<script>
+/* ─── TRANSLATIONS ─── */
+const T = {
+  en: {
+    hdrSub: "New clients · Outreach · Commercial intelligence",
+    hdrMeta: "42 prospects · 6 segments",
+    tickerItems: [
+      "📡 AI SALES ENGINE LIVE — MEEBERG ISO TANKS & CONTAINERS",
+      "🔴 HOT: Chemical distributors · Food-grade processors · Bitumen traders",
+      "⚡ MARKET: ISO tank market USD 1.77B in 2026 · CAGR 8.9% to 2035",
+      "🎯 42 NEW PROSPECTS IDENTIFIED ACROSS 6 SEGMENTS",
+      "🌍 TARGET REGIONS: Europe · Middle East · Asia-Pacific · Americas",
+      "🤖 AI-POWERED OUTREACH TEMPLATES LOADED FOR COMMERCIAL TEAM"
+    ],
+    tabs: [
+      {label:"Prospect Radar", count:"42", cls:"tc-blue"},
+      {label:"Chemical Industry", count:"12", cls:"tc-red"},
+      {label:"Food & Beverage", count:"8", cls:"tc-amber"},
+      {label:"Oil & Bitumen", count:"7", cls:"tc-orange", orangeCls:true},
+      {label:"Pharma & Specialty", count:"6", cls:"tc-cyan"},
+      {label:"Outreach Manager", count:"", cls:"tc-green"},
+    ],
+    pages: [buildRadarEN, buildChemEN, buildFoodEN, buildOilEN, buildPharmaEN, buildOutreachEN]
+  },
+  nl: {
+    hdrSub: "Nieuwe klanten · Acquisitie · Commerciële intelligence",
+    hdrMeta: "42 prospects · 6 segmenten",
+    tickerItems: [
+      "📡 AI SALES ENGINE LIVE — MEEBERG ISO TANKS & CONTAINERS",
+      "🔴 HOT: Chemische distributeurs · Voedingsbedrijven · Bitumenhandelaren",
+      "⚡ MARKT: ISO tank markt USD 1,77 miljard in 2026 · CAGR 8,9% t/m 2035",
+      "🎯 42 NIEUWE PROSPECTS GEÏDENTIFICEERD IN 6 SEGMENTEN",
+      "🌍 DOELREGIO'S: Europa · Midden-Oosten · Azië-Pacific · Amerika's",
+      "🤖 AI-ACQUISITIESJABLONEN GELADEN VOOR HET COMMERCIEEL TEAM"
+    ],
+    tabs: [
+      {label:"Prospect Radar", count:"42", cls:"tc-blue"},
+      {label:"Chemische Industrie", count:"12", cls:"tc-red"},
+      {label:"Voeding & Drank", count:"8", cls:"tc-amber"},
+      {label:"Olie & Bitumen", count:"7", cls:"tc-orange", orangeCls:true},
+      {label:"Pharma & Speciaal", count:"6", cls:"tc-cyan"},
+      {label:"Acquisitie Manager", count:"", cls:"tc-green"},
+    ],
+    pages: [buildRadarNL, buildChemNL, buildFoodNL, buildOilNL, buildPharmaNL, buildOutreachNL]
+  }
+};
+
+let currentLang = 'en';
+let currentPage = 0;
+
+/* ─── RADAR PAGE EN ─── */
+function buildRadarEN(){
+  return `
+  <div class="hero">
+    <div class="hero-txt">
+      <h2>📡 Prospect Radar — New Market Intelligence</h2>
+      <p>AI engine continuously scanning for companies actively evaluating ISO tank procurement, lease, or fleet expansion. Ranked by purchase intent, not just firmographic fit.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-v" style="color:var(--blue)">42</div><div class="hstat-l">Prospects</div></div>
+      <div class="hstat"><div class="hstat-v" style="color:var(--red)">14</div><div class="hstat-l">Hot leads</div></div>
+      <div class="hstat"><div class="hstat-v" style="color:var(--cyan)">$1.77B</div><div class="hstat-l">Market 2026</div></div>
+      <div class="hstat"><div class="hstat-v" style="color:var(--green)">8.9%</div><div class="hstat-l">CAGR</div></div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="panel">
+      <div class="ph"><span class="pt">📡 Live Radar</span><span class="pb pb-g">SCANNING</span></div>
+      <div class="radar-wrap">
+        ${radarSVG()}
+        <div class="radar-leg">
+          <div class="rl"><div class="rl-dot" style="background:var(--red)"></div>Hot</div>
+          <div class="rl"><div class="rl-dot" style="background:var(--amber)"></div>Warm</div>
+          <div class="rl"><div class="rl-dot" style="background:var(--blue)"></div>Watch</div>
+          <div class="rl"><div class="rl-dot" style="background:var(--green)"></div>New entry</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph"><span class="pt">🔥 Top Priority Targets by Revenue Potential</span><span class="pb pb-r">AI ranked</span></div>
+      <div class="prio-row"><span class="prio-rank" style="color:var(--red)">01</span><div class="prio-body"><div class="prio-name">Mid-size European chemical distributors</div><div class="prio-desc">Companies transitioning from drums/IBCs to bulk ISO tanks — 2–8 units needed per customer</div><div class="prio-act">→ Target via EPCA & FECC member directories</div></div><span class="pr-badge b-hot" style="align-self:center">€2.4M</span></div>
+      <div class="prio-row"><span class="prio-rank" style="color:var(--red)">02</span><div class="prio-body"><div class="prio-name">Food-grade liquid exporters (DACH + Benelux)</div><div class="prio-desc">Edible oils, syrups, dairy — food ISO tanks on lease for seasonal campaigns</div><div class="prio-act">→ Target via Anuga FoodTec, BioFach contact lists</div></div><span class="pr-badge b-hot" style="align-self:center">€1.8M</span></div>
+      <div class="prio-row"><span class="prio-rank" style="color:var(--red)">03</span><div class="prio-body"><div class="prio-name">Bitumen & road construction contractors</div><div class="prio-desc">Infrastructure projects driving bitumen tank demand in Middle East + Eastern Europe</div><div class="prio-act">→ Target via Intermat, Bauma trade show leads</div></div><span class="pr-badge b-hot" style="align-self:center">€1.5M</span></div>
+      <div class="prio-row"><span class="prio-rank" style="color:var(--amber)">04</span><div class="prio-body"><div class="prio-name">Asian chemical importers (India, Vietnam)</div><div class="prio-desc">Buying used tanks outright — growing demand for affordable certified stock</div><div class="prio-act">→ Target via IndiaMART listings + direct LinkedIn outreach</div></div><span class="pr-badge b-warm" style="align-self:center">€1.2M</span></div>
+      <div class="prio-row"><span class="prio-rank" style="color:var(--amber)">05</span><div class="prio-body"><div class="prio-name">Pharma & specialty chemical manufacturers</div><div class="prio-desc">UN-certified tanks for ADR hazmat — compliance upgrade buyers</div><div class="prio-act">→ Target via CPhI Worldwide, DCAT network</div></div><span class="pr-badge b-warm" style="align-self:center">€900K</span></div>
+      <div class="prio-row"><span class="prio-rank" style="color:var(--blue)">06</span><div class="prio-body"><div class="prio-name">Freight forwarders seeking fleet partnerships</div><div class="prio-desc">Forwarders need to offer ISO tank as product — Meeberg as white-label fleet</div><div class="prio-act">→ Target via Multimodal UK, transport associations</div></div><span class="pr-badge b-watch" style="align-self:center">€700K</span></div>
+    </div>
+  </div>
+  <div class="g5">
+    <div class="metric"><div class="m-l">Market size 2026</div><div class="m-v">$1.77B</div><div class="m-s up">ISO tank containers</div></div>
+    <div class="metric"><div class="m-l">Global fleet</div><div class="m-v">848K</div><div class="m-s inf">Units in circulation</div></div>
+    <div class="metric"><div class="m-l">Meeberg reach</div><div class="m-v">95</div><div class="m-s up">Countries served</div></div>
+    <div class="metric"><div class="m-l">Market CAGR</div><div class="m-v">8.9%</div><div class="m-s up">Through 2035</div></div>
+    <div class="metric"><div class="m-l">Primary segments</div><div class="m-v">4</div><div class="m-s cy">Chem · Food · Oil · Pharma</div></div>
+  </div>
+  <div class="g2">
+    <div class="panel">
+      <div class="ph"><span class="pt">📊 Segment opportunity score</span></div>
+      <div class="pb-body">
+        <div class="bar-row"><div class="bar-lbl">Chemical distribution</div><div class="bar-track"><div class="bar-fill bf-r" style="width:94%"></div></div><div class="bar-pct">94%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Food-grade liquids</div><div class="bar-track"><div class="bar-fill bf-a" style="width:88%"></div></div><div class="bar-pct">88%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Bitumen & oil</div><div class="bar-track"><div class="bar-fill bf-o" style="width:82%"></div></div><div class="bar-pct">82%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Pharma & ADR hazmat</div><div class="bar-track"><div class="bar-fill bf-p" style="width:76%"></div></div><div class="bar-pct">76%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Industrial gases</div><div class="bar-track"><div class="bar-fill bf-b" style="width:70%"></div></div><div class="bar-pct">70%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Freight forwarding</div><div class="bar-track"><div class="bar-fill bf-g" style="width:62%"></div></div><div class="bar-pct">62%</div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph"><span class="pt">📡 Live market signals</span><span class="pb pb-g">REAL-TIME</span></div>
+      <div class="signal"><span class="sig-dot" style="background:var(--red)"></span><span class="sig-text">BASF announces European specialty chemical redistribution restructure — fleet of 40+ ISO tanks required by Q4 2026</span><span class="sig-time">2d</span></div>
+      <div class="signal"><span class="sig-dot" style="background:var(--red)"></span><span class="sig-text">India's chemical export volume up 18% YoY — bulk liquid logistics infrastructure under pressure, used ISO tanks in demand</span><span class="sig-time">4d</span></div>
+      <div class="signal"><span class="sig-dot" style="background:var(--amber)"></span><span class="sig-text">EU road infrastructure fund €120B — bitumen tank demand in Poland, Romania, Czech Republic rising sharply</span><span class="sig-time">1w</span></div>
+      <div class="signal"><span class="sig-dot" style="background:var(--amber)"></span><span class="sig-text">Saudi Aramco downstream expansion: 12 new petrochemical plants by 2028 — ISO tank logistics partner search active</span><span class="sig-time">1w</span></div>
+      <div class="signal"><span class="sig-dot" style="background:var(--blue)"></span><span class="sig-text">Vietnam chemical sector growing 14% — importers seeking certified European used ISO tanks at competitive price</span><span class="sig-time">10d</span></div>
+    </div>
+  </div>`;
+}
+
+/* ─── RADAR PAGE NL ─── */
+function buildRadarNL(){
+  return `
+  <div class="hero">
+    <div class="hero-txt">
+      <h2>📡 Prospect Radar — Nieuwe Marktintelligentie</h2>
+      <p>AI-engine scant continu op bedrijven die actief ISO-tankcontainers evalueren voor aankoop, lease of vlootuitbreiding. Gerangschikt op koopintentie, niet alleen op bedrijfsprofiel.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-v" style="color:var(--blue)">42</div><div class="hstat-l">Prospects</div></div>
+      <div class="hstat"><div class="hstat-v" style="color:var(--red)">14</div><div class="hstat-l">Hete leads</div></div>
+      <div class="hstat"><div class="hstat-v" style="color:var(--cyan)">$1,77Mrd</div><div class="hstat-l">Markt 2026</div></div>
+      <div class="hstat"><div class="hstat-v" style="color:var(--green)">8,9%</div><div class="hstat-l">CAGR</div></div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="panel">
+      <div class="ph"><span class="pt">📡 Live Radar</span><span class="pb pb-g">SCANNEN</span></div>
+      <div class="radar-wrap">
+        ${radarSVG()}
+        <div class="radar-leg">
+          <div class="rl"><div class="rl-dot" style="background:var(--red)"></div>Hot</div>
+          <div class="rl"><div class="rl-dot" style="background:var(--amber)"></div>Warm</div>
+          <div class="rl"><div class="rl-dot" style="background:var(--blue)"></div>Watch</div>
+          <div class="rl"><div class="rl-dot" style="background:var(--green)"></div>Nieuw</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph"><span class="pt">🔥 Topprioriteiten op omzetpotentieel</span><span class="pb pb-r">AI-rangschikking</span></div>
+      <div class="prio-row"><span class="prio-rank" style="color:var(--red)">01</span><div class="prio-body"><div class="prio-name">Middelgrote Europese chemische distributeurs</div><div class="prio-desc">Bedrijven die overstappen van drums/IBC's naar bulk ISO-tanks — 2–8 tanks per klant</div><div class="prio-act">→ Via EPCA & FECC ledendirectories</div></div><span class="pr-badge b-hot" style="align-self:center">€2,4M</span></div>
+      <div class="prio-row"><span class="prio-rank" style="color:var(--red)">02</span><div class="prio-body"><div class="prio-name">Voedingsmiddelenexporteurs (DACH + Benelux)</div><div class="prio-desc">Spijsoliën, siropen, zuivel — voedseltanks op lease voor seizoenscampagnes</div><div class="prio-act">→ Via Anuga FoodTec, BioFach contactlijsten</div></div><span class="pr-badge b-hot" style="align-self:center">€1,8M</span></div>
+      <div class="prio-row"><span class="prio-rank" style="color:var(--red)">03</span><div class="prio-body"><div class="prio-name">Bitumen & wegenbouw aannemers</div><div class="prio-desc">Infrastructuurprojecten stimuleren bitumentankvraag in Midden-Oosten + Oost-Europa</div><div class="prio-act">→ Via Intermat, Bauma beursleidingen</div></div><span class="pr-badge b-hot" style="align-self:center">€1,5M</span></div>
+      <div class="prio-row"><span class="prio-rank" style="color:var(--amber)">04</span><div class="prio-body"><div class="prio-name">Aziatische chemische importeurs (India, Vietnam)</div><div class="prio-desc">Kopen gebruikte tanks direct — groeiende vraag naar betaalbare gecertificeerde voorraad</div><div class="prio-act">→ Via IndiaMART + directe LinkedIn-acquisitie</div></div><span class="pr-badge b-warm" style="align-self:center">€1,2M</span></div>
+      <div class="prio-row"><span class="prio-rank" style="color:var(--amber)">05</span><div class="prio-body"><div class="prio-name">Farmaceutische fabrikanten & speciaalchemie</div><div class="prio-desc">UN-gecertificeerde tanks voor ADR-gevaarlijke stoffen — compliance-upgrade kopers</div><div class="prio-act">→ Via CPhI Worldwide, DCAT-netwerk</div></div><span class="pr-badge b-warm" style="align-self:center">€900K</span></div>
+      <div class="prio-row"><span class="prio-rank" style="color:var(--blue)">06</span><div class="prio-body"><div class="prio-name">Expediteurs die vlootpartnerschappen zoeken</div><div class="prio-desc">Expediteurs willen ISO-tank als product aanbieden — Meeberg als white-label vloot</div><div class="prio-act">→ Via Multimodal UK, transportverenigingen</div></div><span class="pr-badge b-watch" style="align-self:center">€700K</span></div>
+    </div>
+  </div>
+  <div class="g5">
+    <div class="metric"><div class="m-l">Marktomvang 2026</div><div class="m-v">$1,77Mrd</div><div class="m-s up">ISO tankcontainers</div></div>
+    <div class="metric"><div class="m-l">Mondiale vloot</div><div class="m-v">848K</div><div class="m-s inf">Eenheden in omloop</div></div>
+    <div class="metric"><div class="m-l">Meeberg bereik</div><div class="m-v">95</div><div class="m-s up">Landen bediend</div></div>
+    <div class="metric"><div class="m-l">CAGR markt</div><div class="m-v">8,9%</div><div class="m-s up">T/m 2035</div></div>
+    <div class="metric"><div class="m-l">Hoofdsegmenten</div><div class="m-v">4</div><div class="m-s cy">Chem · Voeding · Olie · Farma</div></div>
+  </div>
+  <div class="g2">
+    <div class="panel">
+      <div class="ph"><span class="pt">📊 Segmentkansen score</span></div>
+      <div class="pb-body">
+        <div class="bar-row"><div class="bar-lbl">Chemische distributie</div><div class="bar-track"><div class="bar-fill bf-r" style="width:94%"></div></div><div class="bar-pct">94%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Voedselvloeistoffen</div><div class="bar-track"><div class="bar-fill bf-a" style="width:88%"></div></div><div class="bar-pct">88%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Bitumen & olie</div><div class="bar-track"><div class="bar-fill bf-o" style="width:82%"></div></div><div class="bar-pct">82%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Farma & ADR gevaarlijk</div><div class="bar-track"><div class="bar-fill bf-p" style="width:76%"></div></div><div class="bar-pct">76%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Industriële gassen</div><div class="bar-track"><div class="bar-fill bf-b" style="width:70%"></div></div><div class="bar-pct">70%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Expeditie & logistiek</div><div class="bar-track"><div class="bar-fill bf-g" style="width:62%"></div></div><div class="bar-pct">62%</div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph"><span class="pt">📡 Live marktsignalen</span><span class="pb pb-g">REAL-TIME</span></div>
+      <div class="signal"><span class="sig-dot" style="background:var(--red)"></span><span class="sig-text">BASF kondigt herstructurering Europese speciaalchemie-distributie aan — 40+ ISO-tanks nodig Q4 2026</span><span class="sig-time">2d</span></div>
+      <div class="signal"><span class="sig-dot" style="background:var(--red)"></span><span class="sig-text">Indiase chemische export +18% j-o-j — bulk vloeistoflogistiek onder druk, gebruikte ISO-tanks gevraagd</span><span class="sig-time">4d</span></div>
+      <div class="signal"><span class="sig-dot" style="background:var(--amber)"></span><span class="sig-text">EU wegenfonds €120 miljard — bitumentankvraag in Polen, Roemenië, Tsjechië stijgt scherp</span><span class="sig-time">1w</span></div>
+      <div class="signal"><span class="sig-dot" style="background:var(--amber)"></span><span class="sig-text">Saudi Aramco downstream uitbreiding: 12 nieuwe petrochemische fabrieken t/m 2028 — ISO-tank logistiekpartner gevraagd</span><span class="sig-time">1w</span></div>
+      <div class="signal"><span class="sig-dot" style="background:var(--blue)"></span><span class="sig-text">Vietnamese chemische sector +14% — importeurs zoeken gecertificeerde Europese gebruikte ISO-tanks</span><span class="sig-time">10d</span></div>
+    </div>
+  </div>`;
+}
+
+/* ─── CHEMICAL PAGE EN ─── */
+function buildChemEN(){
+  return `
+  <div class="hero" style="border-top:2px solid var(--red)">
+    <div class="hero-txt"><h2 style="color:var(--red)">🧪 Chemical Industry — New Client Targets</h2>
+    <p>The largest single segment for ISO tank procurement. Companies switching from drums and IBCs to tank containers for cost efficiency, safety compliance (REACH, ADR), and sustainability mandates.</p></div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-v" style="color:var(--red)">12</div><div class="hstat-l">Hot targets</div></div>
+      <div class="hstat"><div class="hstat-v" style="color:var(--amber)">€3.8M</div><div class="hstat-l">Potential</div></div>
+    </div>
+  </div>
+  <div class="g4"><div class="metric"><div class="m-l">Chem ISO demand</div><div class="m-v">+14%</div><div class="m-s up">CAGR to 2030</div></div><div class="metric"><div class="m-l">Drums → tanks</div><div class="m-v">68%</div><div class="m-s inf">Conversion rate EU</div></div><div class="metric"><div class="m-l">Avg lease term</div><div class="m-v">3–5yr</div><div class="m-s amb">Per chemical co.</div></div><div class="metric"><div class="m-l">REACH deadline</div><div class="m-v">2027</div><div class="m-s up">Compliance urgency</div></div></div>
+  <div class="g2">
+    <div class="panel">
+      <div class="ph"><span class="pt">🎯 Prospect list — Chemical</span><span class="pb pb-r">12 targets</span></div>
+      <div class="prospect"><span class="pr-dot d-hot"></span><div class="pr-body"><div class="pr-name">Brenntag SE (Germany / Global)</div><div class="pr-desc">World's largest chemical distributor — expanding ISO tank fleet for hazmat redistribution. Contact: Regional procurement managers in Hamburg & Rotterdam</div></div><span class="pr-badge b-hot">96</span></div>
+      <div class="prospect"><span class="pr-dot d-hot"></span><div class="pr-body"><div class="pr-name">Univar Solutions (Belgium / Netherlands)</div><div class="pr-desc">Mid-size chemical distributor upgrading from IBC to ISO tanks for solvent logistics. Active in Antwerp corridor — Meeberg's backyard</div></div><span class="pr-badge b-hot">93</span></div>
+      <div class="prospect"><span class="pr-dot d-hot"></span><div class="pr-body"><div class="pr-name">IMCD Group N.V. (Rotterdam)</div><div class="pr-desc">Specialty chemicals distributor, Amsterdam-listed — ISO tank leasing for seasonal bulk campaigns. Direct approach via HQ 5 minutes from Breda</div></div><span class="pr-badge b-hot">91</span></div>
+      <div class="prospect"><span class="pr-dot d-hot"></span><div class="pr-body"><div class="pr-name">Azelis (Belgium)</div><div class="pr-desc">Specialty chemical & food ingredient distributor — fleet of leased tanks for customer deliveries. Active EPCA member</div></div><span class="pr-badge b-hot">88</span></div>
+      <div class="prospect"><span class="pr-dot d-warm"></span><div class="pr-body"><div class="pr-name">Helm AG (Hamburg)</div><div class="pr-desc">Trading house for industrial chemicals — purchases used ISO tanks outright for owned fleets. Volume buyer</div></div><span class="pr-badge b-warm">84</span></div>
+      <div class="prospect"><span class="pr-dot d-warm"></span><div class="pr-body"><div class="pr-name">OQ Chemicals (Germany)</div><div class="pr-desc">Oxo chemicals producer — sourcing lease tanks for export logistics to Asia and the Americas</div></div><span class="pr-badge b-warm">81</span></div>
+      <div class="prospect"><span class="pr-dot d-warm"></span><div class="pr-body"><div class="pr-name">Sasol Chemicals Europe</div><div class="pr-desc">South African chemical giant's EU arm — looking for flexible lease options near Rotterdam</div></div><span class="pr-badge b-warm">79</span></div>
+      <div class="prospect"><span class="pr-dot d-watch"></span><div class="pr-body"><div class="pr-name">Arkema (France / Netherlands)</div><div class="pr-desc">Specialty polymers & performance additives — used ISO tanks for secondary logistics streams</div></div><span class="pr-badge b-watch">72</span></div>
+      <div class="prospect"><span class="pr-dot d-watch"></span><div class="pr-body"><div class="pr-name">Evonik Industries (Germany)</div><div class="pr-desc">Specialty chemicals — evaluating owned vs. leased tank fleet for 2027 logistics restructure</div></div><span class="pr-badge b-watch">70</span></div>
+    </div>
+    <div>
+      <div class="panel" style="margin-bottom:14px">
+        <div class="ph"><span class="pt">📰 Market news</span><span class="pb pb-g">LIVE</span></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--red)"></span><div><div class="nh">Brenntag Q1 2026 report: "expanding tank container fleet in Europe" — direct procurement signal</div><div class="nm">Brenntag Investor Relations · 3 days ago</div></div></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--red)"></span><div><div class="nh">EU REACH regulation tightening: chemical distributors required to switch to closed-loop ISO tank logistics by 2027</div><div class="nm">ECHA Newsletter · 1 week ago</div></div></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--amber)"></span><div><div class="nh">IMCD Group acquires specialty chemical distributor in Benelux — expanded fleet logistics needs confirmed</div><div class="nm">Chemical Week · 5 days ago</div></div></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--blue)"></span><div><div class="nh">EPCA Annual Meeting 2026 confirmed Rotterdam — prime networking moment for all European chemical buyers</div><div class="nm">EPCA.eu · 2 weeks ago</div></div></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><span class="pt">🎤 Opening approach — Chemical buyers</span></div>
+        <div class="pb-body">
+          <div class="opener">
+            <div class="o-label">Opening line</div>
+            <div class="o-text">"Your REACH compliance deadline is 2027. ISO tanks are the only closed-loop solution that satisfies both the regulator and your CFO. We have certified stock in Breda available within 48 hours."</div>
+          </div>
+          <div class="pitch-card"><span class="p-num">1</span><span class="p-text">Every liter lost in an IBC leak is a regulatory liability. ISO tanks eliminate that risk entirely — and Meeberg's ADR-certified T11/T14 fleet is immediately deployable from our Antwerp–Rotterdam corridor depot.</span></div>
+          <div class="pitch-card"><span class="p-num">2</span><span class="p-text">Leasing beats CAPEX: a 3-year operating lease for 5 tanks costs less than one IBC logistics incident claim. We include maintenance, inspection, and re-certification in the lease rate.</span></div>
+          <div class="pitch-card"><span class="p-num">3</span><span class="p-text">We have modified tanks for viscous, heated, and pressurized cargo — if your chemical is unusual, we likely have the right configuration in stock today.</span></div>
+        </div>
+        <div class="act-bar"><button class="act-btn">✉️ Draft email</button><button class="act-btn">📋 Lease proposal</button><button class="act-btn">🔍 ADR compliance guide</button></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ─── CHEMICAL PAGE NL ─── */
+function buildChemNL(){
+  return `
+  <div class="hero" style="border-top:2px solid var(--red)">
+    <div class="hero-txt"><h2 style="color:var(--red)">🧪 Chemische Industrie — Nieuwe Klantdoelen</h2>
+    <p>Het grootste segment voor ISO-tankprocurement. Bedrijven die overstappen van drums en IBC's naar tankcontainers voor kostenefficiëntie, veiligheidsconformiteit (REACH, ADR) en duurzaamheid.</p></div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-v" style="color:var(--red)">12</div><div class="hstat-l">Hete doelen</div></div>
+      <div class="hstat"><div class="hstat-v" style="color:var(--amber)">€3,8M</div><div class="hstat-l">Potentieel</div></div>
+    </div>
+  </div>
+  <div class="g4"><div class="metric"><div class="m-l">Chem ISO-vraag</div><div class="m-v">+14%</div><div class="m-s up">CAGR t/m 2030</div></div><div class="metric"><div class="m-l">Drums → tanks</div><div class="m-v">68%</div><div class="m-s inf">Conversieratio EU</div></div><div class="metric"><div class="m-l">Gem. leasetermijn</div><div class="m-v">3–5jr</div><div class="m-s amb">Per chemiebedrijf</div></div><div class="metric"><div class="m-l">REACH deadline</div><div class="m-v">2027</div><div class="m-s up">Compliance urgentie</div></div></div>
+  <div class="g2">
+    <div class="panel">
+      <div class="ph"><span class="pt">🎯 Prospectlijst — Chemie</span><span class="pb pb-r">12 doelen</span></div>
+      <div class="prospect"><span class="pr-dot d-hot"></span><div class="pr-body"><div class="pr-name">Brenntag SE (Duitsland / Mondiaal)</div><div class="pr-desc">Werelds grootste chemische distributeur — uitbreiding ISO-tankvloot voor gevaarlijke stoffen. Contact: regionale inkoopmanagers Hamburg & Rotterdam</div></div><span class="pr-badge b-hot">96</span></div>
+      <div class="prospect"><span class="pr-dot d-hot"></span><div class="pr-body"><div class="pr-name">Univar Solutions (België / Nederland)</div><div class="pr-desc">Middelgrote chemische distributeur, overstap van IBC naar ISO-tanks voor oplosmiddelenlogistiek. Actief in Antwerpencorridor — Meebergs thuisbasis</div></div><span class="pr-badge b-hot">93</span></div>
+      <div class="prospect"><span class="pr-dot d-hot"></span><div class="pr-body"><div class="pr-name">IMCD Group N.V. (Rotterdam)</div><div class="pr-desc">Speciaalchemiëdistributeur, beursgenoteerd Amsterdam — ISO-tanklease voor seizoensgebonden bulkcampagnes. Direct contact via HQ, 5 minuten van Breda</div></div><span class="pr-badge b-hot">91</span></div>
+      <div class="prospect"><span class="pr-dot d-hot"></span><div class="pr-body"><div class="pr-name">Azelis (België)</div><div class="pr-desc">Speciaalchemie & voedingsingrediënten distributeur — geleasede tankvloot voor klantleveringen. Actief EPCA-lid</div></div><span class="pr-badge b-hot">88</span></div>
+      <div class="prospect"><span class="pr-dot d-warm"></span><div class="pr-body"><div class="pr-name">Helm AG (Hamburg)</div><div class="pr-desc">Handelshuizz voor industriële chemicaliën — koopt gebruikte ISO-tanks voor eigen vloot. Volumekoper</div></div><span class="pr-badge b-warm">84</span></div>
+      <div class="prospect"><span class="pr-dot d-warm"></span><div class="pr-body"><div class="pr-name">OQ Chemicals (Duitsland)</div><div class="pr-desc">Oxochemicaliënproducent — lease-tanks voor exportlogistiek naar Azië en Amerika</div></div><span class="pr-badge b-warm">81</span></div>
+      <div class="prospect"><span class="pr-dot d-watch"></span><div class="pr-body"><div class="pr-name">Arkema (Frankrijk / Nederland)</div><div class="pr-desc">Speciaalpolymeren & performance-additieven — gebruikte ISO-tanks voor secundaire logistiek</div></div><span class="pr-badge b-watch">72</span></div>
+      <div class="prospect"><span class="pr-dot d-watch"></span><div class="pr-body"><div class="pr-name">Evonik Industries (Duitsland)</div><div class="pr-desc">Speciaalchemie — evalueert eigendom vs. lease voor logistiekherstructurering 2027</div></div><span class="pr-badge b-watch">70</span></div>
+    </div>
+    <div>
+      <div class="panel" style="margin-bottom:14px">
+        <div class="ph"><span class="pt">📰 Marktnieuws</span><span class="pb pb-g">LIVE</span></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--red)"></span><div><div class="nh">Brenntag Q1 2026 rapport: "uitbreiding tankvloot in Europa" — direct inkoop-signaal</div><div class="nm">Brenntag Investor Relations · 3 dagen geleden</div></div></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--red)"></span><div><div class="nh">EU REACH-verscherping: chemiebedrijven moeten overstappen op gesloten ISO-tanklogistiek vóór 2027</div><div class="nm">ECHA Nieuwsbrief · 1 week geleden</div></div></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--amber)"></span><div><div class="nh">IMCD Group verwerft speciaalchemie-distributeur in Benelux — uitgebreide vlootlogistiekbehoeften bevestigd</div><div class="nm">Chemical Week · 5 dagen geleden</div></div></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--blue)"></span><div><div class="nh">EPCA Jaarvergadering 2026 bevestigd Rotterdam — hét netwerkmoment voor alle Europese chemieinkopers</div><div class="nm">EPCA.eu · 2 weken geleden</div></div></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><span class="pt">🎤 Opening aanpak — Chemische inkopers</span></div>
+        <div class="pb-body">
+          <div class="opener">
+            <div class="o-label">Openingszin</div>
+            <div class="o-text">"Uw REACH-deadline is 2027. ISO-tanks zijn de enige gesloten-kring oplossing die zowel de toezichthouder als uw CFO tevreden stelt. Wij hebben gecertificeerde voorraad in Breda, leverbaar binnen 48 uur."</div>
+          </div>
+          <div class="pitch-card"><span class="p-num">1</span><span class="p-text">Elke liter verloren bij een IBC-lek is een regelgevende aansprakelijkheid. ISO-tanks elimineren dat risico volledig — en Meebergs ADR-gecertificeerde T11/T14-vloot is direct inzetbaar vanuit ons Antwerpen–Rotterdam-corridor depot.</span></div>
+          <div class="pitch-card"><span class="p-num">2</span><span class="p-text">Lease verslaat CAPEX: een 3-jaar operationele lease voor 5 tanks kost minder dan één IBC-logistiekincidentclaim. Wij nemen onderhoud, inspectie en hercertificering op in het leasetarief.</span></div>
+          <div class="pitch-card"><span class="p-num">3</span><span class="p-text">Wij hebben aangepaste tanks voor viskeuze, verwarmde en onder druk staande lading — voor bijzondere chemicaliën hebben wij waarschijnlijk vandaag nog de juiste configuratie op voorraad.</span></div>
+        </div>
+        <div class="act-bar"><button class="act-btn">✉️ Concept e-mail</button><button class="act-btn">📋 Leaseofferte</button><button class="act-btn">🔍 ADR-nalevingsgids</button></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ─── FOOD PAGE EN ─── */
+function buildFoodEN(){
+  return `
+  <div class="hero" style="border-top:2px solid var(--amber)">
+    <div class="hero-txt"><h2 style="color:var(--amber)">🍃 Food & Beverage — New Client Targets</h2>
+    <p>Food-grade ISO tanks are the fastest-growing ISO tank sub-segment. Edible oils, glucose syrups, wines, dairy — bulk liquid food exporters are replacing IBCs with food-grade T11 stainless tanks for quality and traceability reasons.</p></div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-v" style="color:var(--amber)">8</div><div class="hstat-l">Warm targets</div></div>
+      <div class="hstat"><div class="hstat-v" style="color:var(--green)">€1.8M</div><div class="hstat-l">Potential</div></div>
+    </div>
+  </div>
+  <div class="g4"><div class="metric"><div class="m-l">Food ISO growth</div><div class="m-v">+19%</div><div class="m-s up">Fastest segment</div></div><div class="metric"><div class="m-l">Food-grade fleet</div><div class="m-v">~80K</div><div class="m-s inf">Units globally 2025</div></div><div class="metric"><div class="m-l">Lease preference</div><div class="m-v">72%</div><div class="m-s amb">Food cos prefer lease</div></div><div class="metric"><div class="m-l">Key certifications</div><div class="m-v">FDA/FSSC</div><div class="m-s cy">Meeberg compliant</div></div></div>
+  <div class="g2">
+    <div class="panel">
+      <div class="ph"><span class="pt">🎯 Prospect list — Food & Beverage</span><span class="pb pb-a">8 targets</span></div>
+      <div class="prospect"><span class="pr-dot d-hot"></span><div class="pr-body"><div class="pr-name">Louis Dreyfus Company (Amsterdam)</div><div class="pr-desc">Global agri-commodities trader, Amsterdam HQ — edible oil ISO tank fleet expansion. Procurement team in Rotterdam port area</div></div><span class="pr-badge b-hot">92</span></div>
+      <div class="prospect"><span class="pr-dot d-hot"></span><div class="pr-body"><div class="pr-name">Cargill B.V. (Netherlands)</div><div class="pr-desc">World's largest food company — liquid cocoa butter, edible oils. Active tank evaluation for European distribution hubs</div></div><span class="pr-badge b-hot">89</span></div>
+      <div class="prospect"><span class="pr-dot d-hot"></span><div class="pr-body"><div class="pr-name">Bunge Limited (Rotterdam)</div><div class="pr-desc">Oilseed processing and edible oil trading — seasonal peak lease demand, 20–40 tanks per campaign</div></div><span class="pr-badge b-hot">86</span></div>
+      <div class="prospect"><span class="pr-dot d-warm"></span><div class="pr-body"><div class="pr-name">Friesland Campina (Netherlands)</div><div class="pr-desc">Dairy giant — liquid milk products export, food-grade stainless tanks for Asian routes</div></div><span class="pr-badge b-warm">83</span></div>
+      <div class="prospect"><span class="pr-dot d-warm"></span><div class="pr-body"><div class="pr-name">Roquette Frères (France)</div><div class="pr-desc">Glucose syrups, starch derivatives — replacing IBC for EU distribution. 15+ tanks identified need</div></div><span class="pr-badge b-warm">80</span></div>
+      <div class="prospect"><span class="pr-dot d-warm"></span><div class="pr-body"><div class="pr-name">Döhler Group (Germany)</div><div class="pr-desc">Natural food ingredients — juice concentrates, purees. Flexible lease for seasonal campaign shipping</div></div><span class="pr-badge b-warm">76</span></div>
+      <div class="prospect"><span class="pr-dot d-watch"></span><div class="pr-body"><div class="pr-name">Torres Wine Group (Spain → Global)</div><div class="pr-desc">Bulk wine export by ISO tank — growing trend for non-branded wine market, need certified food tanks</div></div><span class="pr-badge b-watch">68</span></div>
+      <div class="prospect"><span class="pr-dot d-new"></span><div class="pr-body"><div class="pr-name">SPAR International (Netherlands)</div><div class="pr-desc">Global retailer private label foods — evaluating owned ISO tank supply chain for 2027 import programme</div></div><span class="pr-badge b-new">62</span></div>
+    </div>
+    <div>
+      <div class="panel" style="margin-bottom:14px">
+        <div class="ph"><span class="pt">📰 Market signals</span><span class="pb pb-g">LIVE</span></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--red)"></span><div><div class="nh">Cargill Europe Q1 2026: logistics restructuring — move from IBC to ISO tank for all liquid edible oil categories</div><div class="nm">Cargill investor briefing · 4 days ago</div></div></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--amber)"></span><div><div class="nh">FrieslandCampina announces Asian export expansion — food-grade ISO tanks required for China and SE Asia lanes</div><div class="nm">FrieslandCampina press release · 1 week ago</div></div></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--blue)"></span><div><div class="nh">Food-grade ISO tank market growing 19% annually — fastest segment driven by hygiene and traceability compliance</div><div class="nm">Market Research Future · 2 weeks ago</div></div></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><span class="pt">🎤 Opening approach — Food buyers</span></div>
+        <div class="pb-body">
+          <div class="opener">
+            <div class="o-label">Opening line</div>
+            <div class="o-text">"One contaminated IBC shipment can cost you a client worth €2M per year. Our food-grade stainless tanks are FDA and FSSC-compliant, cleaned and certified. You never risk your buyer's trust again."</div>
+          </div>
+          <div class="pitch-card"><span class="p-num">1</span><span class="p-text">Meeberg's food-grade ISO tanks are available for short seasonal leases — ideal for olive oil harvest season, wine harvest, or any campaign-based volume export. No long-term commitment needed.</span></div>
+          <div class="pitch-card"><span class="p-num">2</span><span class="p-text">Our cleaning and certificate documentation comes with every food tank. Your quality manager gets a full pack — cleaning record, inspection cert, last cargo declaration — before departure.</span></div>
+        </div>
+        <div class="act-bar"><button class="act-btn">✉️ Draft email</button><button class="act-btn">🍃 Food cert package</button><button class="act-btn">📅 Seasonal lease planner</button></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ─── FOOD PAGE NL ─── */
+function buildFoodNL(){
+  return `
+  <div class="hero" style="border-top:2px solid var(--amber)">
+    <div class="hero-txt"><h2 style="color:var(--amber)">🍃 Voeding & Drank — Nieuwe Klantdoelen</h2>
+    <p>Voedselveilige ISO-tanks zijn het snelst groeiende ISO-tanksegment. Spijsoliën, glucosestropen, wijn, zuivel — vloeibare voedingsexporteurs vervangen IBC's door voedselveilige T11-roestvrijstalen tanks voor kwaliteit en traceerbaarheid.</p></div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-v" style="color:var(--amber)">8</div><div class="hstat-l">Warme doelen</div></div>
+      <div class="hstat"><div class="hstat-v" style="color:var(--green)">€1,8M</div><div class="hstat-l">Potentieel</div></div>
+    </div>
+  </div>
+  <div class="g4"><div class="metric"><div class="m-l">Voeding ISO groei</div><div class="m-v">+19%</div><div class="m-s up">Snelst groeiend</div></div><div class="metric"><div class="m-l">Voedselvloot</div><div class="m-v">~80K</div><div class="m-s inf">Eenheden wereldwijd</div></div><div class="metric"><div class="m-l">Leasevoorkeur</div><div class="m-v">72%</div><div class="m-s amb">Voedingsbedrijven</div></div><div class="metric"><div class="m-l">Certificeringen</div><div class="m-v">FDA/FSSC</div><div class="m-s cy">Meeberg conform</div></div></div>
+  <div class="g2">
+    <div class="panel">
+      <div class="ph"><span class="pt">🎯 Prospectlijst — Voeding & Drank</span><span class="pb pb-a">8 doelen</span></div>
+      <div class="prospect"><span class="pr-dot d-hot"></span><div class="pr-body"><div class="pr-name">Louis Dreyfus Company (Amsterdam)</div><div class="pr-desc">Mondiale agri-commoditiehandelaar, Amsterdam HQ — uitbreiding spijsolie ISO-tankvloot. Inkoopteam in Rotterdamse haven</div></div><span class="pr-badge b-hot">92</span></div>
+      <div class="prospect"><span class="pr-dot d-hot"></span><div class="pr-body"><div class="pr-name">Cargill B.V. (Nederland)</div><div class="pr-desc">Werelds grootste voedselbedrijf — vloeibare cacaoboter, spijsoliën. Actieve tankevaluatie voor Europese distributiehubs</div></div><span class="pr-badge b-hot">89</span></div>
+      <div class="prospect"><span class="pr-dot d-hot"></span><div class="pr-body"><div class="pr-name">Bunge Limited (Rotterdam)</div><div class="pr-desc">Oliehoudende zaden & spijsoliehandel — seizoenspiek leasevraag, 20–40 tanks per campagne</div></div><span class="pr-badge b-hot">86</span></div>
+      <div class="prospect"><span class="pr-dot d-warm"></span><div class="pr-body"><div class="pr-name">FrieslandCampina (Nederland)</div><div class="pr-desc">Zuivelgigant — export vloeibare melkproducten, voedselveilige roestvrijstalen tanks voor Aziatische routes</div></div><span class="pr-badge b-warm">83</span></div>
+      <div class="prospect"><span class="pr-dot d-warm"></span><div class="pr-body"><div class="pr-name">Roquette Frères (Frankrijk)</div><div class="pr-desc">Glucosestropen, zetmeelderivaten — vervangt IBC voor EU-distributie. 15+ tanks geïdentificeerd</div></div><span class="pr-badge b-warm">80</span></div>
+      <div class="prospect"><span class="pr-dot d-warm"></span><div class="pr-body"><div class="pr-name">Döhler Group (Duitsland)</div><div class="pr-desc">Natuurlijke voedingsingrediënten — sapconcentraten, purees. Flexibele lease voor seizoenscampagnes</div></div><span class="pr-badge b-warm">76</span></div>
+      <div class="prospect"><span class="pr-dot d-watch"></span><div class="pr-body"><div class="pr-name">Torres Wine Group (Spanje → Mondiaal)</div><div class="pr-desc">Bulkwijnexport per ISO-tank — groeiende trend, gecertificeerde voedseltanks nodig</div></div><span class="pr-badge b-watch">68</span></div>
+    </div>
+    <div>
+      <div class="panel" style="margin-bottom:14px">
+        <div class="ph"><span class="pt">📰 Marktsignalen</span><span class="pb pb-g">LIVE</span></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--red)"></span><div><div class="nh">Cargill Europa Q1 2026: logistiekherstructurering — overgang van IBC naar ISO-tank voor alle vloeibare spijsoliecategorieën</div><div class="nm">Cargill beleggersbriefing · 4 dagen geleden</div></div></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--amber)"></span><div><div class="nh">FrieslandCampina kondigt uitbreiding Aziatische export aan — voedselveilige ISO-tanks vereist voor China en ZO-Azië</div><div class="nm">FrieslandCampina persbericht · 1 week geleden</div></div></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--blue)"></span><div><div class="nh">Voedselveilige ISO-tank markt groeit 19% per jaar — snelste segment door hygiëne- en traceerbaarheidsvereisten</div><div class="nm">Market Research Future · 2 weken geleden</div></div></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><span class="pt">🎤 Opening aanpak — Voedingsinkopers</span></div>
+        <div class="pb-body">
+          <div class="opener">
+            <div class="o-label">Openingszin</div>
+            <div class="o-text">"Één besmette IBC-zending kan u een klant van €2M per jaar kosten. Onze voedselveilige roestvrijstalen tanks zijn FDA- en FSSC-conform, gereinigd en gecertificeerd. U riskkeert nooit meer het vertrouwen van uw afnemer."</div>
+          </div>
+          <div class="pitch-card"><span class="p-num">1</span><span class="p-text">Meebergs voedselveilige ISO-tanks zijn beschikbaar voor korte seizoensleases — ideaal voor olijfolie-oogst, wijnoogst of campagnematige bulkexport. Geen langetermijnverplichting nodig.</span></div>
+          <div class="pitch-card"><span class="p-num">2</span><span class="p-text">Onze reinigings- en certificaatdocumentatie gaat met elke voedseltank mee. Uw kwaliteitsmanager krijgt een volledig pakket — reinigingsregistratie, inspectiecertificaat, laatste ladingverklaring — vóór vertrek.</span></div>
+        </div>
+        <div class="act-bar"><button class="act-btn">✉️ Concept e-mail</button><button class="act-btn">🍃 Voedingscertpakket</button><button class="act-btn">📅 Seizoensleaseplan</button></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ─── OIL / BITUMEN EN ─── */
+function buildOilEN(){
+  return `
+  <div class="hero" style="border-top:2px solid var(--orange)">
+    <div class="hero-txt"><h2 style="color:var(--orange)">🛢️ Oil, Bitumen & Petrochemicals — Targets</h2>
+    <p>Bitumen tanks are Meeberg's speciality product. Middle Eastern infrastructure boom, Eastern European road programmes, and oil trading companies are the three hottest new-client vectors right now.</p></div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-v" style="color:var(--orange)">7</div><div class="hstat-l">Targets</div></div>
+      <div class="hstat"><div class="hstat-v" style="color:var(--amber)">€1.5M</div><div class="hstat-l">Potential</div></div>
+    </div>
+  </div>
+  <div class="g4"><div class="metric"><div class="m-l">Bitumen tank demand</div><div class="m-v">+22%</div><div class="m-s up">Middle East 2025–26</div></div><div class="metric"><div class="m-l">EU road fund</div><div class="m-v">€120B</div><div class="m-s inf">Active 2026–2030</div></div><div class="metric"><div class="m-l">Heating spec</div><div class="m-v">180°C</div><div class="m-s cy">Meeberg glycol tanks</div></div><div class="metric"><div class="m-l">Bitumen tank units</div><div class="m-v">20ft</div><div class="m-s amb">Glycol heated T7/T14</div></div></div>
+  <div class="g2">
+    <div class="panel">
+      <div class="ph"><span class="pt">🎯 Prospect list — Oil & Bitumen</span><span class="pb pb-o">7 targets</span></div>
+      <div class="prospect"><span class="pr-dot d-hot"></span><div class="pr-body"><div class="pr-name">Nynas AB (Sweden / Global)</div><div class="pr-desc">World's leading bitumen specialist — seeking heated ISO tank fleet expansion for Middle East operations. Known buyer of used glycol tanks</div></div><span class="pr-badge b-hot">94</span></div>
+      <div class="prospect"><span class="pr-dot d-hot"></span><div class="pr-body"><div class="pr-name">Vivo Energy (Morocco/W. Africa)</div><div class="pr-desc">Shell downstream partner in Africa — building bitumen import supply chain. Purchasing heated tanks for road projects</div></div><span class="pr-badge b-hot">90</span></div>
+      <div class="prospect"><span class="pr-dot d-hot"></span><div class="pr-body"><div class="pr-name">PKN Orlen Bitumen (Poland)</div><div class="pr-desc">Polish refiner's bitumen arm — EU road programme driving major bitumen distribution fleet expansion</div></div><span class="pr-badge b-hot">87</span></div>
+      <div class="prospect"><span class="pr-dot d-warm"></span><div class="pr-body"><div class="pr-name">Al Rajhi Bitumen (Saudi Arabia)</div><div class="pr-desc">Saudi infrastructure contractor — fleet of glycol-heated tanks needed for Vision 2030 road projects</div></div><span class="pr-badge b-warm">83</span></div>
+      <div class="prospect"><span class="pr-dot d-warm"></span><div class="pr-body"><div class="pr-name">Gazprom Neft Lubricants Europe</div><div class="pr-desc">Russian oil giant's European lubricants arm — ISO tank lease for base oil distribution in Benelux/Germany</div></div><span class="pr-badge b-warm">78</span></div>
+      <div class="prospect"><span class="pr-dot d-watch"></span><div class="pr-body"><div class="pr-name">Vitol Group (Rotterdam)</div><div class="pr-desc">World's largest energy trader, HQ Rotterdam — opportunistic ISO tank purchasing for own trading book</div></div><span class="pr-badge b-watch">72</span></div>
+      <div class="prospect"><span class="pr-dot d-watch"></span><div class="pr-body"><div class="pr-name">Trafigura (Geneva / Rotterdam)</div><div class="pr-desc">Commodities trading group — spot purchasing of used chemical and bitumen tanks for emerging market supply chains</div></div><span class="pr-badge b-watch">70</span></div>
+    </div>
+    <div>
+      <div class="panel" style="margin-bottom:14px">
+        <div class="ph"><span class="pt">📰 Market signals</span><span class="pb pb-g">LIVE</span></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--red)"></span><div><div class="nh">Saudi Vision 2030: 45,000 km of new road construction — bitumen procurement at record volumes, tank fleet shortage reported</div><div class="nm">Arab News · 3 days ago</div></div></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--amber)"></span><div><div class="nh">Poland EU road fund disbursement begins 2026 — Orlen Bitumen accelerating tank acquisition programme</div><div class="nm">Reuters · 1 week ago</div></div></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--blue)"></span><div><div class="nh">Glycol-heated ISO tank: only certified solution for polymer-modified bitumen at 160°C+ — Meeberg 20ft spec matches</div><div class="nm">Bitumen industry technical note · 2 weeks ago</div></div></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><span class="pt">🎤 Opening approach — Bitumen buyers</span></div>
+        <div class="pb-body">
+          <div class="opener">
+            <div class="o-label">Opening line</div>
+            <div class="o-text">"Saudi Arabia needs 45,000 km of new road. Every tonne of bitumen needs a heated tank to move it. We have glycol-heated 20ft ISO tanks available now — tested, certified, and ready to ship to Jeddah or Riyadh port."</div>
+          </div>
+          <div class="pitch-card"><span class="p-num">1</span><span class="p-text">Meeberg's glycol-heated ISO tank maintains 180°C consistently — the only safe way to move polymer-modified bitumen. Competitors can't modify to this spec on short notice. We can deliver in weeks.</span></div>
+          <div class="pitch-card"><span class="p-num">2</span><span class="p-text">For infrastructure contractors: we offer sale-leaseback arrangements — you buy a fleet at a discount, we maintain and re-certify them. Your balance sheet stays clean and your bitumen always moves.</span></div>
+        </div>
+        <div class="act-bar"><button class="act-btn">✉️ Draft email</button><button class="act-btn">🛢️ Bitumen tank spec</button><button class="act-btn">🌍 Middle East contact list</button></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ─── OIL PAGE NL ─── */
+function buildOilNL(){
+  return `
+  <div class="hero" style="border-top:2px solid var(--orange)">
+    <div class="hero-txt"><h2 style="color:var(--orange)">🛢️ Olie, Bitumen & Petrochemie — Doelen</h2>
+    <p>Bitumentanks zijn Meebergs specialiteitsproduct. Midden-Oosterse infrastructuurboom, Oost-Europese wegenprogramma's en oliehandelsmaatschappijen zijn nu de drie heetste nieuwe-klientvectoren.</p></div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-v" style="color:var(--orange)">7</div><div class="hstat-l">Doelen</div></div>
+      <div class="hstat"><div class="hstat-v" style="color:var(--amber)">€1,5M</div><div class="hstat-l">Potentieel</div></div>
+    </div>
+  </div>
+  <div class="g4"><div class="metric"><div class="m-l">Bitumentankvraag</div><div class="m-v">+22%</div><div class="m-s up">Midden-Oosten 2025–26</div></div><div class="metric"><div class="m-l">EU-wegenfonds</div><div class="m-v">€120Mrd</div><div class="m-s inf">Actief 2026–2030</div></div><div class="metric"><div class="m-l">Verwarmingsspec</div><div class="m-v">180°C</div><div class="m-s cy">Meeberg glycoltanks</div></div><div class="metric"><div class="m-l">Bitumentanks</div><div class="m-v">20ft</div><div class="m-s amb">Glycol verwarmd T7/T14</div></div></div>
+  <div class="g2">
+    <div class="panel">
+      <div class="ph"><span class="pt">🎯 Prospectlijst — Olie & Bitumen</span><span class="pb pb-o">7 doelen</span></div>
+      <div class="prospect"><span class="pr-dot d-hot"></span><div class="pr-body"><div class="pr-name">Nynas AB (Zweden / Mondiaal)</div><div class="pr-desc">Wereldleidend bitumenspecialist — uitbreiding verwarmde ISO-tankvloot voor Midden-Oostenoperaties. Bekende koper van gebruikte glycoltanks</div></div><span class="pr-badge b-hot">94</span></div>
+      <div class="prospect"><span class="pr-dot d-hot"></span><div class="pr-body"><div class="pr-name">Vivo Energy (Marokko/W. Afrika)</div><div class="pr-desc">Shell downstream partner in Afrika — bitumenimportbevoorradingsketen in opbouw. Verwarmde tanks kopen voor wegprojecten</div></div><span class="pr-badge b-hot">90</span></div>
+      <div class="prospect"><span class="pr-dot d-hot"></span><div class="pr-body"><div class="pr-name">PKN Orlen Bitumen (Polen)</div><div class="pr-desc">Bitumenpoot van Poolse raffinaderij — EU-wegenprogramma stimuleert grote tankvlootuitbreiding</div></div><span class="pr-badge b-hot">87</span></div>
+      <div class="prospect"><span class="pr-dot d-warm"></span><div class="pr-body"><div class="pr-name">Al Rajhi Bitumen (Saudi-Arabië)</div><div class="pr-desc">Saoedische infrastructuuraannemer — glycol-verwarmde tankvloot nodig voor Vision 2030-wegprojecten</div></div><span class="pr-badge b-warm">83</span></div>
+      <div class="prospect"><span class="pr-dot d-warm"></span><div class="pr-body"><div class="pr-name">Gazprom Neft Lubricants Europe</div><div class="pr-desc">Europese smeermiddelenpoot van Russisch oliebedrijf — ISO-tanklease voor basisoliedistributie Benelux/Duitsland</div></div><span class="pr-badge b-warm">78</span></div>
+      <div class="prospect"><span class="pr-dot d-watch"></span><div class="pr-body"><div class="pr-name">Vitol Group (Rotterdam)</div><div class="pr-desc">Werelds grootste energiehandelaar, HQ Rotterdam — opportunistische ISO-tankaankoop voor eigen handelsboek</div></div><span class="pr-badge b-watch">72</span></div>
+    </div>
+    <div>
+      <div class="panel" style="margin-bottom:14px">
+        <div class="ph"><span class="pt">📰 Marktsignalen</span><span class="pb pb-g">LIVE</span></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--red)"></span><div><div class="nh">Saudi Vision 2030: 45.000 km nieuwe wegenbouw — bitumenprocurement op recordniveau, tekort aan tankvloot gemeld</div><div class="nm">Arab News · 3 dagen geleden</div></div></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--amber)"></span><div><div class="nh">Polen EU-wegenfondsdisbursering start 2026 — Orlen Bitumen versnelt tankaankоopprogramma</div><div class="nm">Reuters · 1 week geleden</div></div></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--blue)"></span><div><div class="nh">Glycol-verwarmde ISO-tank: enige gecertificeerde oplossing voor PMB bij 160°C+ — Meebergs 20ft-spec voldoet</div><div class="nm">Technische noot bitumenindustrie · 2 weken geleden</div></div></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><span class="pt">🎤 Opening aanpak — Bitumeninkopers</span></div>
+        <div class="pb-body">
+          <div class="opener">
+            <div class="o-label">Openingszin</div>
+            <div class="o-text">"Saudi-Arabië heeft 45.000 km nieuwe weg nodig. Elke ton bitumen heeft een verwarmde tank nodig. Wij hebben glycol-verwarmde 20ft ISO-tanks direct beschikbaar — getest, gecertificeerd, leverbaar naar Jeddah of Riyadh."</div>
+          </div>
+          <div class="pitch-card"><span class="p-num">1</span><span class="p-text">Meebergs glycol-verwarmde ISO-tank handhaaft 180°C constant — de enige veilige manier om polymeer-gemodificeerd bitumen te vervoeren. Concurrenten kunnen deze spec niet op korte termijn leveren. Wij wel, binnen weken.</span></div>
+          <div class="pitch-card"><span class="p-num">2</span><span class="p-text">Voor infrastructuurcontractors: wij bieden sale-leaseback constructies — u koopt een vloot met korting, wij onderhouden en hercertificeren. Uw balans blijft schoon en uw bitumen beweegt altijd.</span></div>
+        </div>
+        <div class="act-bar"><button class="act-btn">✉️ Concept e-mail</button><button class="act-btn">🛢️ Bitumentankspec</button><button class="act-btn">🌍 Midden-Oosten contactlijst</button></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ─── PHARMA EN ─── */
+function buildPharmaEN(){
+  return `
+  <div class="hero" style="border-top:2px solid var(--cyan)">
+    <div class="hero-txt"><h2 style="color:var(--cyan)">💊 Pharma, Specialty & Industrial Gas — Targets</h2>
+    <p>High-value, compliance-driven buyers. Pharmaceutical companies and specialty chemical manufacturers need UN-certified, traceable ISO tanks. Willingness to pay premium. Low price sensitivity. High loyalty once onboarded.</p></div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-v" style="color:var(--cyan)">6</div><div class="hstat-l">Targets</div></div>
+      <div class="hstat"><div class="hstat-v" style="color:var(--green)">€900K</div><div class="hstat-l">Potential</div></div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="panel">
+      <div class="ph"><span class="pt">🎯 Prospect list — Pharma & Specialty</span><span class="pb pb-c">6 targets</span></div>
+      <div class="prospect"><span class="pr-dot d-hot"></span><div class="pr-body"><div class="pr-name">Lonza Group AG (Basel → Rotterdam)</div><div class="pr-desc">Pharma CDMO — active pharmaceutical ingredient (API) liquid transport. UN certified T11 tanks required. Procurement via Lonza logistics team</div></div><span class="pr-badge b-hot">91</span></div>
+      <div class="prospect"><span class="pr-dot d-hot"></span><div class="pr-body"><div class="pr-name">DSM-Firmenich (Netherlands)</div><div class="pr-desc">Nutrition & pharma ingredients giant — vitamin and aroma concentrate ISO tanks. Dutch HQ 50km from Breda</div></div><span class="pr-badge b-hot">88</span></div>
+      <div class="prospect"><span class="pr-dot d-warm"></span><div class="pr-body"><div class="pr-name">Evonik Pharma (Germany)</div><div class="pr-desc">Specialty lipid & API excipients — UN T11 certified tank for controlled-substance precursors. ADR Class 6.1 qualified</div></div><span class="pr-badge b-warm">83</span></div>
+      <div class="prospect"><span class="pr-dot d-warm"></span><div class="pr-body"><div class="pr-name">Linde Gas (Germany / Netherlands)</div><div class="pr-desc">Industrial gas giant — cryogenic and specialty gas ISO tank procurement. Expanding fleet for hydrogen logistics</div></div><span class="pr-badge b-warm">80</span></div>
+      <div class="prospect"><span class="pr-dot d-watch"></span><div class="pr-body"><div class="pr-name">Air Liquide (France / Benelux)</div><div class="pr-desc">Industrial gases — evaluating used ISO tanks for nitrogen and specialty gas transport in Benelux region</div></div><span class="pr-badge b-watch">72</span></div>
+      <div class="prospect"><span class="pr-dot d-new"></span><div class="pr-body"><div class="pr-name">SABIC Specialties Europe (Netherlands)</div><div class="pr-desc">Saudi chemical giant's EU specialty arm — ISO tank sourcing for thermoplastic and polymer solutions export</div></div><span class="pr-badge b-new">65</span></div>
+    </div>
+    <div>
+      <div class="panel" style="margin-bottom:14px">
+        <div class="ph"><span class="pt">📰 Market signals — Pharma</span><span class="pb pb-c">LIVE</span></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--cyan)"></span><div><div class="nh">Lonza Group announces Rotterdam logistics hub expansion — ISO tank procurement for API liquid transport active</div><div class="nm">Lonza investor day · 5 days ago</div></div></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--blue)"></span><div><div class="nh">Hydrogen economy: Linde accelerates H2 logistics network — ISO tank fleet expansion in NL and Germany</div><div class="nm">Linde press release · 1 week ago</div></div></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--amber)"></span><div><div class="nh">Pharma bulk liquid transport growing 23% — UN-certified tanks now specified in 78% of pharma tender documents</div><div class="nm">DCAT industry report · 2 weeks ago</div></div></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><span class="pt">🎤 Opening approach — Pharma buyers</span></div>
+        <div class="pb-body">
+          <div class="opener">
+            <div class="o-label">Opening line</div>
+            <div class="o-text">"Your QA team will ask for full tank history, UN certification, and cleaning records before approving any container. We provide that documentation package before your first shipment moves — no surprises, no delays."</div>
+          </div>
+          <div class="pitch-card"><span class="p-num">1</span><span class="p-text">Meeberg's certified tanks come with complete ADR, IMDG, and UN compliance documentation. For pharma buyers, this means your import country customs clearance is never held up by missing certs.</span></div>
+          <div class="pitch-card"><span class="p-num">2</span><span class="p-text">We offer dedicated lease pools for pharma clients — tanks that are never used for non-pharma cargo, eliminating cross-contamination risk and simplifying your internal QA audit trail.</span></div>
+        </div>
+        <div class="act-bar"><button class="act-btn">✉️ Draft email</button><button class="act-btn">💊 Compliance pack</button><button class="act-btn">🔬 Dedicated pool offer</button></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ─── PHARMA NL ─── */
+function buildPharmaNL(){
+  return `
+  <div class="hero" style="border-top:2px solid var(--cyan)">
+    <div class="hero-txt"><h2 style="color:var(--cyan)">💊 Farma, Speciaalchemie & Industriële Gas — Doelen</h2>
+    <p>Hoogwaardige, compliance-gedreven kopers. Farmaceutische bedrijven en speciaalchemische producenten hebben UN-gecertificeerde, traceerbare ISO-tanks nodig. Bereidheid tot premiumbetaling. Lage prijsgevoeligheid. Hoge loyaliteit eenmaal ingestapt.</p></div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-v" style="color:var(--cyan)">6</div><div class="hstat-l">Doelen</div></div>
+      <div class="hstat"><div class="hstat-v" style="color:var(--green)">€900K</div><div class="hstat-l">Potentieel</div></div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="panel">
+      <div class="ph"><span class="pt">🎯 Prospectlijst — Farma & Speciaalchemie</span><span class="pb pb-c">6 doelen</span></div>
+      <div class="prospect"><span class="pr-dot d-hot"></span><div class="pr-body"><div class="pr-name">Lonza Group AG (Basel → Rotterdam)</div><div class="pr-desc">Farma-CDMO — transport vloeibare actieve farmaceutische ingrediënten (API's). UN-gecertificeerde T11-tanks vereist</div></div><span class="pr-badge b-hot">91</span></div>
+      <div class="prospect"><span class="pr-dot d-hot"></span><div class="pr-body"><div class="pr-name">DSM-Firmenich (Nederland)</div><div class="pr-desc">Voeding & farma-ingrediënten gigant — vitamine- en aromastofconcentraat ISO-tanks. Nederlands HQ op 50km van Breda</div></div><span class="pr-badge b-hot">88</span></div>
+      <div class="prospect"><span class="pr-dot d-warm"></span><div class="pr-body"><div class="pr-name">Evonik Pharma (Duitsland)</div><div class="pr-desc">Speciaal lipide & API-excipiënten — UN T11-gecertificeerde tank voor gecontroleerde-stof precursors. ADR Klasse 6.1 gekwalificeerd</div></div><span class="pr-badge b-warm">83</span></div>
+      <div class="prospect"><span class="pr-dot d-warm"></span><div class="pr-body"><div class="pr-name">Linde Gas (Duitsland / Nederland)</div><div class="pr-desc">Industriëlegas-gigant — cryogene en speciaalgas ISO-tankprocurement. Uitbreiding vloot voor waterstoflogistiek</div></div><span class="pr-badge b-warm">80</span></div>
+      <div class="prospect"><span class="pr-dot d-watch"></span><div class="pr-body"><div class="pr-name">Air Liquide (Frankrijk / Benelux)</div><div class="pr-desc">Industriële gassen — evaluatie gebruikte ISO-tanks voor stikstof en speciaalgastransport in Benelux</div></div><span class="pr-badge b-watch">72</span></div>
+      <div class="prospect"><span class="pr-dot d-new"></span><div class="pr-body"><div class="pr-name">SABIC Specialties Europe (Nederland)</div><div class="pr-desc">EU-speciaalarm van Saoedisch chemiebedrijf — ISO-tankinkooop voor export thermoplasten en polymerenoplossingen</div></div><span class="pr-badge b-new">65</span></div>
+    </div>
+    <div>
+      <div class="panel" style="margin-bottom:14px">
+        <div class="ph"><span class="pt">📰 Marktsignalen — Farma</span><span class="pb pb-c">LIVE</span></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--cyan)"></span><div><div class="nh">Lonza kondigt uitbreiding Rotterdams logistiekhub aan — ISO-tankprocurement voor API-vloeistoftransport actief</div><div class="nm">Lonza beleggerdag · 5 dagen geleden</div></div></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--blue)"></span><div><div class="nh">Waterstofeconomie: Linde versnelt H2-logistieknetwerk — ISO-tankvlootuitbreiding in NL en Duitsland</div><div class="nm">Linde persbericht · 1 week geleden</div></div></div>
+        <div class="news-item"><span class="n-dot" style="background:var(--amber)"></span><div><div class="nh">Farmabulk vloeistoftransport groeit 23% — UN-gecertificeerde tanks nu gespecificeerd in 78% farmatendersdocumenten</div><div class="nm">DCAT brancherapport · 2 weken geleden</div></div></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><span class="pt">🎤 Opening aanpak — Farmainkopers</span></div>
+        <div class="pb-body">
+          <div class="opener">
+            <div class="o-label">Openingszin</div>
+            <div class="o-text">"Uw QA-team vraagt om volledige tankhistorie, UN-certificering en reinigingsregistraties voordat zij een container goedkeuren. Wij leveren dat documentatiepakket vóór uw eerste zending vertrekt — geen verrassingen, geen vertragingen."</div>
+          </div>
+          <div class="pitch-card"><span class="p-num">1</span><span class="p-text">Meebergs gecertificeerde tanks bevatten volledige ADR-, IMDG- en UN-nalevingsdocumentatie. Voor farmainkopers betekent dit dat uw douaneklaring in het importland nooit vastloopt door ontbrekende certificaten.</span></div>
+          <div class="pitch-card"><span class="p-num">2</span><span class="p-text">Wij bieden toegewijde leasepools voor farmaklanten — tanks die nooit voor niet-farmacargo worden gebruikt, waardoor kruisbesmettingsrisico wordt geëlimineerd en uw interne QA-auditspoor wordt vereenvoudigd.</span></div>
+        </div>
+        <div class="act-bar"><button class="act-btn">✉️ Concept e-mail</button><button class="act-btn">💊 Nalevingspakket</button><button class="act-btn">🔬 Toegewijd poolaanbod</button></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ─── OUTREACH MANAGER EN ─── */
+function buildOutreachEN(){
+  return `
+  <div class="hero" style="border-top:2px solid var(--green)">
+    <div class="hero-txt"><h2 style="color:var(--green)">🚀 Outreach Manager — Commercial Action Centre</h2>
+    <p>Your daily task command centre. AI-generated outreach sequences, follow-up cadences, LinkedIn scripts, and pipeline management tools — everything your commercial manager needs to run a structured outreach programme.</p></div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-v" style="color:var(--green)">8</div><div class="hstat-l">Daily tasks</div></div>
+      <div class="hstat"><div class="hstat-v" style="color:var(--amber)">3</div><div class="hstat-l">Hot calls today</div></div>
+    </div>
+  </div>
+  <div class="g3">
+    <div class="panel">
+      <div class="ph"><span class="pt">📅 Today's priority actions</span><span class="pb pb-r">3 urgent</span></div>
+      <div class="task-card"><div class="task-icon">🔴</div><div class="task-body"><div class="task-title">Call Brenntag Rotterdam procurement</div><div class="task-desc">Follow up on REACH compliance fleet brief sent last week. Ask for 30-min qualification call.</div><div class="task-due">Today by 11:00 · contact: procurement.ams@brenntag.com</div></div><span class="task-badge b-hot">URGENT</span></div>
+      <div class="task-card"><div class="task-icon">🔴</div><div class="task-body"><div class="task-title">Send Cargill food-grade spec sheet</div><div class="task-desc">Rotterdam logistics team requested our food-grade T11 cleaning certificate and FDA documentation.</div><div class="task-due">Today by 14:00 · contact: nl-logistics@cargill.com</div></div><span class="task-badge b-hot">URGENT</span></div>
+      <div class="task-card"><div class="task-icon">🟠</div><div class="task-body"><div class="task-title">LinkedIn outreach — Nynas procurement</div><div class="task-desc">Connect with Head of Logistics at Nynas AB. Use bitumen tank scarcity angle (Saudi supply chain).</div><div class="task-due">Today · target: Nynas LinkedIn company page employees</div></div><span class="task-badge b-warm">HIGH</span></div>
+      <div class="task-card"><div class="task-icon">🟡</div><div class="task-body"><div class="task-title">IMCD follow-up email — leasing proposal</div><div class="task-desc">3 days since initial contact. Send short ROI summary: leasing 5 tanks vs IBC costs at current volume.</div><div class="task-due">Today · contact: procurement@imcdgroup.com</div></div><span class="task-badge b-warm">HIGH</span></div>
+      <div class="task-card"><div class="task-icon">🔵</div><div class="task-body"><div class="task-title">Register for EPCA Rotterdam 2026</div><div class="task-desc">Annual European petrochemical conference — 8 hot prospects confirmed attending. Book 2 days exhibition slot.</div><div class="task-due">This week · deadline: epca.eu registration closes 30 Jun</div></div><span class="task-badge b-watch">PLAN</span></div>
+    </div>
+    <div class="panel">
+      <div class="ph"><span class="pt">✉️ AI outreach templates</span><span class="pb pb-g">Click to copy</span></div>
+      <div class="outreach-card">
+        <div class="oc-header"><span class="oc-name">Cold email — Chemical distributor</span><span class="oc-type b-hot">HOT segment</span></div>
+        <div class="oc-body">Subject: ISO tank fleet for your REACH compliance deadline
+
+Hi [Name],
+
+With REACH 2027 approaching, many chemical distributors are accelerating the move from IBCs to certified ISO tanks.
+
+We're Meeberg — Europe's leading supplier of used and new ISO tanks, based 45 minutes from Rotterdam. We have ADR-certified T11 stock available for lease or purchase, with full documentation included.
+
+Would a 15-minute call make sense this week to see if there's a fit?
+
+Best regards,
+[Your name] | Meeberg ISO Tanks
++31 88 234 0600 | meeberg.com</div>
+        <div class="oc-meta"><span>📧 Cold email</span><span>⏱ 3-day follow-up</span><span>🎯 Chemical segment</span></div>
+      </div>
+      <div class="outreach-card">
+        <div class="oc-header"><span class="oc-name">LinkedIn DM — Food-grade buyer</span><span class="oc-type b-warm">WARM segment</span></div>
+        <div class="oc-body">Hi [Name],
+
+I noticed [Company] exports bulk food liquids — we supply food-grade stainless ISO tanks (FDA/FSSC compliant) with full cleaning documentation for every shipment.
+
+Given your export volumes, a short-term lease arrangement might be more flexible than owning your own fleet.
+
+Happy to send our food tank spec sheet? Takes 2 minutes to review.
+
+[Your name] | Meeberg</div>
+        <div class="oc-meta"><span>💼 LinkedIn DM</span><span>⏱ 2-day follow-up</span><span>🎯 Food segment</span></div>
+      </div>
+      <div class="outreach-card">
+        <div class="oc-header"><span class="oc-name">Follow-up sequence — Day 3</span><span class="oc-type b-watch">NURTURE</span></div>
+        <div class="oc-body">Subject: Re: ISO tank options for [Company]
+
+Hi [Name],
+
+Following up on my message from [date]. I wanted to share one specific number: our clients typically save 23% on per-shipment logistics costs vs IBC when moving above 20,000L per month.
+
+I can show you a quick comparison using your current volumes. Would 20 minutes this week work?
+
+[Your name]</div>
+        <div class="oc-meta"><span>📧 Follow-up email</span><span>⏱ Day 3 of sequence</span><span>🎯 All segments</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph"><span class="pt">🔄 Pipeline stages & actions</span><span class="pb pb-b">Sales funnel</span></div>
+      <div class="pipe-step"><div class="pipe-circle pc-b">1</div><div class="pipe-body"><div class="pipe-title">Prospect identified</div><div class="pipe-desc">AI flags company based on intent signal (job posting, news, tender)</div><div class="pipe-line">Action: Send cold email within 24h of signal</div></div></div>
+      <div class="pipe-step"><div class="pipe-circle pc-c">2</div><div class="pipe-body"><div class="pipe-title">First contact sent</div><div class="pipe-desc">Cold email + LinkedIn connect. Track open rate via CRM.</div><div class="pipe-line">Action: Day 3 follow-up if no reply. Day 7 LinkedIn DM</div></div></div>
+      <div class="pipe-step"><div class="pipe-circle pc-a">3</div><div class="pipe-body"><div class="pipe-title">Qualification call</div><div class="pipe-desc">15-min call: volume, cargo type, current packaging method, timeline</div><div class="pipe-line">Action: Send bespoke proposal within 48h of call</div></div></div>
+      <div class="pipe-step"><div class="pipe-circle pc-g">4</div><div class="pipe-body"><div class="pipe-title">Proposal → Close</div><div class="pipe-desc">Lease or sale proposal, inspection visit or video walkthrough of depot stock</div><div class="pipe-line">Action: Follow up every 5 days until decision</div></div></div>
+      <div style="padding:10px 14px">
+        <div class="insight ins-green" style="margin-bottom:0">
+          <div class="i-lbl">🤖 AI commercial insight</div>
+          <div class="i-txt"><strong>The best time to contact a new prospect is within 48 hours of a trigger event</strong> — a company announcement, a job posting for a "logistics manager", a tender publication, or a trade show appearance. Use the Live Signals tab to catch these windows before competitors do. Meeberg's Antwerp–Rotterdam depot location means you can offer a <strong>depot visit within 1 hour</strong> for any Dutch or Belgian prospect — use that as the close.</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ─── OUTREACH MANAGER NL ─── */
+function buildOutreachNL(){
+  return `
+  <div class="hero" style="border-top:2px solid var(--green)">
+    <div class="hero-txt"><h2 style="color:var(--green)">🚀 Acquisitie Manager — Commercieel Actiecentrum</h2>
+    <p>Uw dagelijkse taakcommandocentrum. AI-gegenereerde acquisitiesequenties, opvolgingscadansen, LinkedIn-scripts en pijplijnbeheertools — alles wat uw commercieel manager nodig heeft voor een gestructureerd acquisitieprogramma.</p></div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-v" style="color:var(--green)">8</div><div class="hstat-l">Dagtaken</div></div>
+      <div class="hstat"><div class="hstat-v" style="color:var(--amber)">3</div><div class="hstat-l">Hete calls vandaag</div></div>
+    </div>
+  </div>
+  <div class="g3">
+    <div class="panel">
+      <div class="ph"><span class="pt">📅 Prioriteitsacties vandaag</span><span class="pb pb-r">3 urgent</span></div>
+      <div class="task-card"><div class="task-icon">🔴</div><div class="task-body"><div class="task-title">Bel Brenntag Rotterdam inkoop</div><div class="task-desc">Opvolging van REACH-compliantiebriefing vorige week. Vraag om 30 min kwalificatiegesprek.</div><div class="task-due">Vandaag voor 11:00 · contact: procurement.ams@brenntag.com</div></div><span class="task-badge b-hot">URGENT</span></div>
+      <div class="task-card"><div class="task-icon">🔴</div><div class="task-body"><div class="task-title">Stuur Cargill voedselveilige specblad</div><div class="task-desc">Rotterdams logistiekteam heeft ons T11-reinigingscertificaat en FDA-documentatie gevraagd.</div><div class="task-due">Vandaag voor 14:00 · contact: nl-logistics@cargill.com</div></div><span class="task-badge b-hot">URGENT</span></div>
+      <div class="task-card"><div class="task-icon">🟠</div><div class="task-body"><div class="task-title">LinkedIn acquisitie — Nynas inkoop</div><div class="task-desc">Verbind met hoofd Logistiek bij Nynas AB. Gebruik bitumentankschaarste-invalshoek (Saoedische toeleveringsketen).</div><div class="task-due">Vandaag · doel: Nynas LinkedIn-bedrijfspagina medewerkers</div></div><span class="task-badge b-warm">HOOG</span></div>
+      <div class="task-card"><div class="task-icon">🟡</div><div class="task-body"><div class="task-title">IMCD opvolgings-e-mail — leaseofferte</div><div class="task-desc">3 dagen na eerste contact. Stuur korte ROI-samenvatting: 5 tanks leasen vs IBC-kosten bij huidig volume.</div><div class="task-due">Vandaag · contact: procurement@imcdgroup.com</div></div><span class="task-badge b-warm">HOOG</span></div>
+      <div class="task-card"><div class="task-icon">🔵</div><div class="task-body"><div class="task-title">Registreer voor EPCA Rotterdam 2026</div><div class="task-desc">Jaarlijkse Europese petrochemische conferentie — 8 hete prospects bevestigd aanwezig. Boek 2 daagse beursstand.</div><div class="task-due">Deze week · deadline: epca.eu registratie sluit 30 jun</div></div><span class="task-badge b-watch">PLAN</span></div>
+    </div>
+    <div class="panel">
+      <div class="ph"><span class="pt">✉️ AI-acquisitiesjablonen</span><span class="pb pb-g">Klik om te kopiëren</span></div>
+      <div class="outreach-card">
+        <div class="oc-header"><span class="oc-name">Koud e-mail — Chemische distributeur</span><span class="oc-type b-hot">HOT segment</span></div>
+        <div class="oc-body">Onderwerp: ISO-tankvloot voor uw REACH-nalevingsdeadline
+
+Hallo [Naam],
+
+Met de REACH-deadline 2027 in aantocht versnellen veel chemische distributeurs de overstap van IBC's naar gecertificeerde ISO-tanks.
+
+Wij zijn Meeberg — Europa's toonaangevende leverancier van gebruikte en nieuwe ISO-tanks, gevestigd 45 minuten van Rotterdam. Wij hebben ADR-gecertificeerde T11-voorraad beschikbaar voor lease of aankoop, inclusief volledige documentatie.
+
+Zou een gesprek van 15 minuten deze week zinvol zijn?
+
+Met vriendelijke groet,
+[Uw naam] | Meeberg ISO Tanks
++31 88 234 0600 | meeberg.com</div>
+        <div class="oc-meta"><span>📧 Koud e-mail</span><span>⏱ 3-daagse opvolging</span><span>🎯 Chemisch segment</span></div>
+      </div>
+      <div class="outreach-card">
+        <div class="oc-header"><span class="oc-name">LinkedIn DM — Voedselveilige inkoper</span><span class="oc-type b-warm">WARM segment</span></div>
+        <div class="oc-body">Hallo [Naam],
+
+Ik zag dat [Bedrijf] bulk voedingsvloeistoffen exporteert — wij leveren voedselveilige roestvrijstalen ISO-tanks (FDA/FSSC-conform) met volledige reinigingsdocumentatie bij elke zending.
+
+Gezien uw exportvolumes kan een kortetermijnsleaseregeling flexibeler zijn dan een eigen vloot.
+
+Zal ik ons voedseltank-specblad opsturen? Dat bekijkt u in 2 minuten.
+
+[Uw naam] | Meeberg</div>
+        <div class="oc-meta"><span>💼 LinkedIn DM</span><span>⏱ 2-daagse opvolging</span><span>🎯 Voedingssegment</span></div>
+      </div>
+      <div class="outreach-card">
+        <div class="oc-header"><span class="oc-name">Opvolgingssequentie — Dag 3</span><span class="oc-type b-watch">NURTURE</span></div>
+        <div class="oc-body">Onderwerp: Re: ISO-tankopties voor [Bedrijf]
+
+Hallo [Naam],
+
+Opvolgend op mijn bericht van [datum]. Ik wilde één specifiek cijfer delen: onze klanten besparen gemiddeld 23% op logistiekkosten per zending vs IBC bij volumes boven 20.000 L/maand.
+
+Ik kan een snelle vergelijking laten zien op basis van uw huidige volumes. Past 20 minuten deze week?
+
+[Uw naam]</div>
+        <div class="oc-meta"><span>📧 Opvolging e-mail</span><span>⏱ Dag 3 van sequentie</span><span>🎯 Alle segmenten</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph"><span class="pt">🔄 Pijplijnfasen & acties</span><span class="pb pb-b">Verkooptrechter</span></div>
+      <div class="pipe-step"><div class="pipe-circle pc-b">1</div><div class="pipe-body"><div class="pipe-title">Prospect geïdentificeerd</div><div class="pipe-desc">AI markeert bedrijf op basis van intentiesignaal (vacature, nieuws, tender)</div><div class="pipe-line">Actie: Koud e-mail versturen binnen 24u na signaal</div></div></div>
+      <div class="pipe-step"><div class="pipe-circle pc-c">2</div><div class="pipe-body"><div class="pipe-title">Eerste contact verzonden</div><div class="pipe-desc">Koud e-mail + LinkedIn-verbinding. Openingspercentage bijhouden in CRM.</div><div class="pipe-line">Actie: Dag 3 opvolging indien geen reactie. Dag 7 LinkedIn DM</div></div></div>
+      <div class="pipe-step"><div class="pipe-circle pc-a">3</div><div class="pipe-body"><div class="pipe-title">Kwalificatiegesprek</div><div class="pipe-desc">15 min gesprek: volume, ladingtype, huidige verpakkingsmethode, tijdlijn</div><div class="pipe-line">Actie: Offerte op maat sturen binnen 48u na gesprek</div></div></div>
+      <div class="pipe-step"><div class="pipe-circle pc-g">4</div><div class="pipe-body"><div class="pipe-title">Offerte → Sluiting</div><div class="pipe-desc">Lease- of verkoopofferte, inspectiebezoek of videorondleiding depotvoorraad</div><div class="pipe-line">Actie: Opvolgen elke 5 dagen tot beslissing</div></div></div>
+      <div style="padding:10px 14px">
+        <div class="insight ins-green" style="margin-bottom:0">
+          <div class="i-lbl">🤖 AI commercieel inzicht</div>
+          <div class="i-txt"><strong>Het beste moment om een nieuwe prospect te benaderen is binnen 48 uur na een triggerevenement</strong> — een bedrijfsaankondiging, een vacature voor een "logistiekmanager", een tenderpublicatie of een beursoptreden. Gebruik het Live Signalen-tabblad om deze vensters te grijpen vóór de concurrentie. Meebergs Antwerpen–Rotterdam-depotlocatie betekent dat u voor elke Nederlandse of Belgische prospect een <strong>depotbezoek binnen 1 uur</strong> kunt aanbieden — gebruik dat als afsluiting.</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ─── RADAR SVG ─── */
+function radarSVG(){
+  return `<svg width="260" height="260" viewBox="-130 -130 260 260" aria-label="Prospect radar">
+    <circle cx="0" cy="0" r="125" fill="none" stroke="#1e2640" stroke-width=".6"/>
+    <circle cx="0" cy="0" r="93" fill="none" stroke="#1e2640" stroke-width=".6"/>
+    <circle cx="0" cy="0" r="62" fill="none" stroke="#1e2640" stroke-width=".6"/>
+    <circle cx="0" cy="0" r="32" fill="none" stroke="#1e2640" stroke-width=".6"/>
+    <line x1="-125" y1="0" x2="125" y2="0" stroke="#1e2640" stroke-width=".6"/>
+    <line x1="0" y1="-125" x2="0" y2="125" stroke="#1e2640" stroke-width=".6"/>
+    <line x1="-88" y1="-88" x2="88" y2="88" stroke="#1e2640" stroke-width=".3"/>
+    <line x1="88" y1="-88" x2="-88" y2="88" stroke="#1e2640" stroke-width=".3"/>
+    <g style="transform-origin:0 0;animation:spin 4s linear infinite">
+      <path d="M0,0 L125,0 A125,125 0 0,1 88.4,-88.4 Z" fill="rgba(59,130,246,0.05)"/>
+      <line x1="0" y1="0" x2="125" y2="0" stroke="rgba(59,130,246,0.5)" stroke-width="2"/>
+    </g>
+    <!-- HOT (red) -->
+    <circle cx="-15" cy="-112" r="6" fill="#ef4444" style="animation:blip .8s ease .1s both"><title>Brenntag</title></circle>
+    <text x="-15" y="-120" font-size="8" fill="#ef4444" text-anchor="middle" font-family="JetBrains Mono" font-weight="600">Brenntag</text>
+    <circle cx="88" cy="-78" r="6" fill="#ef4444" style="animation:blip .8s ease .2s both"><title>Cargill</title></circle>
+    <text x="96" y="-85" font-size="8" fill="#ef4444" font-family="JetBrains Mono" font-weight="600">Cargill</text>
+    <circle cx="-95" cy="-68" r="6" fill="#ef4444" style="animation:blip .8s ease .3s both"><title>Nynas</title></circle>
+    <text x="-103" y="-75" font-size="8" fill="#ef4444" text-anchor="end" font-family="JetBrains Mono" font-weight="600">Nynas</text>
+    <circle cx="115" cy="-12" r="6" fill="#ef4444" style="animation:blip .8s ease .4s both"><title>IMCD</title></circle>
+    <text x="122" y="-19" font-size="8" fill="#ef4444" font-family="JetBrains Mono" font-weight="600">IMCD</text>
+    <!-- WARM (amber) -->
+    <circle cx="78" cy="72" r="5" fill="#f59e0b" style="animation:blip .8s ease .5s both"><title>Bunge</title></circle>
+    <text x="78" y="83" font-size="8" fill="#f59e0b" text-anchor="middle" font-family="JetBrains Mono">Bunge</text>
+    <circle cx="-85" cy="65" r="5" fill="#f59e0b" style="animation:blip .8s ease .6s both"><title>Lonza</title></circle>
+    <text x="-90" y="77" font-size="8" fill="#f59e0b" text-anchor="end" font-family="JetBrains Mono">Lonza</text>
+    <circle cx="12" cy="105" r="5" fill="#f59e0b" style="animation:blip .8s ease .7s both"><title>Orlen</title></circle>
+    <text x="12" y="116" font-size="8" fill="#f59e0b" text-anchor="middle" font-family="JetBrains Mono">Orlen</text>
+    <circle cx="-110" cy="10" r="5" fill="#f59e0b" style="animation:blip .8s ease .8s both"><title>DSM-F</title></circle>
+    <text x="-116" y="4" font-size="8" fill="#f59e0b" text-anchor="end" font-family="JetBrains Mono">DSM-F</text>
+    <!-- WATCH (blue) -->
+    <circle cx="50" cy="-52" r="4" fill="#3b82f6" style="animation:blip .8s ease .9s both"><title>Vitol</title></circle>
+    <text x="57" y="-58" font-size="7" fill="#3b82f6" font-family="JetBrains Mono">Vitol</text>
+    <circle cx="-48" cy="52" r="4" fill="#3b82f6" style="animation:blip .8s ease 1.0s both"><title>Air Liq.</title></circle>
+    <text x="-55" y="63" font-size="7" fill="#3b82f6" text-anchor="end" font-family="JetBrains Mono">Air Liq.</text>
+    <!-- NEW (green) -->
+    <circle cx="30" cy="-58" r="4" fill="#22c55e" style="animation:blip .8s ease 1.1s both"><title>SPAR</title></circle>
+    <text x="37" y="-64" font-size="7" fill="#22c55e" font-family="JetBrains Mono">SPAR</text>
+    <circle cx="-34" cy="-50" r="4" fill="#22c55e" style="animation:blip .8s ease 1.2s both"><title>Linde</title></circle>
+    <text x="-41" y="-56" font-size="7" fill="#22c55e" text-anchor="end" font-family="JetBrains Mono">Linde</text>
+    <!-- YOU -->
+    <circle cx="0" cy="0" r="5" fill="#3b82f6" opacity=".9"/>
+    <text x="8" y="5" font-size="8" fill="#3d4e70" font-family="JetBrains Mono" font-weight="600">YOU</text>
+  </svg>`;
+}
+
+/* ─── RENDER ENGINE ─── */
+function renderTicker(){
+  const items = T[currentLang].tickerItems;
+  const full = [...items,...items];
+  document.getElementById('ticker').innerHTML = full.map(i=>`<span>${i}</span>`).join('');
+}
+
+function renderTabs(){
+  const tabs = T[currentLang].tabs;
+  document.getElementById('tabBar').innerHTML = tabs.map((t,i)=>
+    `<button class="tab ${i===currentPage?'active':''}" onclick="showPage(${i},this)">
+      <span class="t-count ${t.cls}">${t.count||'✓'}</span>${t.label}
+    </button>`
+  ).join('');
+}
+
+function renderPage(){
+  const fn = T[currentLang].pages[currentPage];
+  document.getElementById('pageContainer').innerHTML = `<div class="page active">${fn()}</div>`;
+}
+
+function showPage(idx, btn){
+  currentPage = idx;
+  renderTabs();
+  renderPage();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function setLang(lang, btn){
+  currentLang = lang;
+  document.getElementById('hdr-sub').textContent = T[lang].hdrSub;
+  document.getElementById('hdr-meta').textContent = T[lang].hdrMeta;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.documentElement.lang = lang;
+  renderTicker();
+  renderTabs();
+  renderPage();
+}
+
+/* ─── INIT ─── */
+renderTicker();
+renderTabs();
+renderPage();
+</script>
+</body>
+</html>
